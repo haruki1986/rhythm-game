@@ -1,8 +1,8 @@
 export const DIFFICULTIES = [
   { id: 'easy', name: 'かんたん', lanes: 3, windows: { great: 90, good: 160, ok: 220 },
     gates: [6000, 16000, 30000], star2: 50000, star3: 75000, approach: 2.2 },
-  { id: 'normal', name: 'ふつう', lanes: 4, windows: { great: 60, good: 110, ok: 160 },
-    gates: [10000, 27000, 50000], star2: 65000, star3: 85000, approach: 1.8 },
+  { id: 'normal', name: 'ふつう', lanes: 4, windows: { great: 75, good: 135, ok: 190 },
+    gates: [8000, 22000, 40000], star2: 60000, star3: 80000, approach: 2.0 },
   { id: 'hard', name: 'むずかしい', lanes: 5, windows: { great: 45, good: 90, ok: 130 },
     gates: [12000, 32000, 60000], star2: 75000, star3: 90000, approach: 1.5 },
   { id: 'extreme', name: 'げきむず', lanes: 5, windows: { great: 40, good: 80, ok: 120 },
