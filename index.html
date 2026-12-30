@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#10112c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./manifest.webmanifest">
   <title>リズムゲーム（かり）</title>
   <style>
     :root {
@@ -182,6 +184,91 @@
     }
     .volume-control input { margin: 0; grid-column: span 2; width: 100%; min-height: 24px; accent-color: var(--cyan); }
     .volume-control output { color: var(--cyan); font-variant-numeric: tabular-nums; }
+
+    body:has(#app > .scroll-page), .scroll-page { touch-action: pan-y; }
+    .scroll-page { justify-content: flex-start; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+    .scroll-page > * { flex-shrink: 0; }
+    .library-stack, .song-list { display: grid; gap: 10px; }
+    .library-stack > *, .song-list > * { min-width: 0; }
+    .library-panel {
+      padding: 15px;
+      background: linear-gradient(115deg, #231d44, #151531);
+      border-block-start: 2px solid var(--cyan);
+      clip-path: var(--cut);
+    }
+    .library-note { color: var(--quiet); font-size: 0.88rem; line-height: 1.6; overflow-wrap: anywhere; }
+    .home-screen-tip { padding: 10px 12px; border-inline-start: 3px solid var(--pink); background: #21183c; }
+    .library-footer { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .library-footer button { flex: 1 1 max-content; }
+    .song-button {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 10px;
+      align-items: center;
+      text-align: start;
+      min-height: 67px;
+      background: linear-gradient(110deg, #28264b, #211939);
+      border-inline-start: 3px solid var(--cyan);
+      clip-path: var(--cut);
+    }
+    .song-button:nth-child(even) { border-inline-start-color: var(--pink); }
+    .song-title {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+    }
+    .song-artist {
+      grid-column: 1;
+      color: var(--quiet);
+      font-size: 0.83rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .song-time, [data-start] { color: var(--cyan); font-variant-numeric: tabular-nums; }
+    .song-time { grid-column: 2; grid-row: 1 / span 2; }
+    .parent-question { color: var(--cyan); font-size: 1.55rem; font-variant-numeric: tabular-nums; }
+    .song-field { display: grid; gap: 5px; }
+    .text-input {
+      width: 100%;
+      min-width: 0;
+      min-height: 46px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      background: var(--ink);
+      color: var(--text);
+      font-size: 16px;
+      user-select: text;
+      -webkit-user-select: text;
+      -webkit-touch-callout: default;
+    }
+    .library-panel fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+    .library-panel legend, .field-heading { padding: 0; margin-bottom: 5px; font-size: 0.88rem; color: var(--quiet); }
+    .song-choices, .position-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; align-items: center; }
+    .song-choices.two-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .song-choices label { position: relative; display: grid; min-width: 0; }
+    .song-choices input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+    .song-choices span {
+      display: grid;
+      place-items: center;
+      min-height: 48px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      background: #181530;
+      font-size: 0.88rem;
+    }
+    .song-choices input:checked + span { color: var(--cyan); border-color: var(--cyan); background: #25344e; }
+    .song-choices input:focus-visible + span { outline: 2px solid var(--pink); outline-offset: -4px; }
+    .position-controls output { text-align: center; }
+    .remove-button { color: var(--pink); }
+    .import-log { display: grid; gap: 6px; list-style: none; padding: 0; margin: 9px 0 0; }
+    .import-log:empty { display: none; }
+    .import-log li { display: grid; gap: 3px; background: #191635; padding: 8px 12px; border-inline-start: 2px solid var(--line); }
+    .import-log li span { color: var(--quiet); font-size: 0.82rem; }
+    .select-page { justify-content: safe center; }
 
     .play-screen { position: relative; isolation: isolate; width: 100%; height: 100%; overflow: hidden; touch-action: none; }
     .stage-lights, .stage-notes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }

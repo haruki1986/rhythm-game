@@ -1,0 +1,12 @@
+{
+  "id": "./",
+  "name": "リズムゲーム（かり）",
+  "short_name": "リズムゲーム",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10112c",
+  "theme_color": "#10112c"
+}

@@ -7,7 +7,7 @@ export function resultScreen({ root, song, difficultyId, result }) {
   root.innerHTML = `
     <section class="page result-page">
       <header class="page-heading">
-        <p class="result-track"></p>
+        <p class="result-track song-title"></p>
         <h1>${cleared ? 'クリア！' : 'ゲームオーバー'}</h1>
       </header>
       <div class="result-stars" ${cleared ? '' : 'hidden'}></div>

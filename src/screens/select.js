@@ -1,11 +1,11 @@
 import { DIFFICULTIES } from '../logic/difficulty.js';
 
-export function selectScreen({ root, song, settings, onSettings, message = '' }) {
+export function selectScreen({ root, song, settings, onSettings, unlock, message = '' }) {
   root.innerHTML = `
-    <section class="page select-page">
+    <section class="page select-page scroll-page">
       <header class="page-heading">
-        <p>きょくを えらぶ</p>
-        <h1></h1>
+        <p>むずかしさを えらぶ</p>
+        <h1 class="song-title"></h1>
       </header>
       <p class="screen-message" role="status" hidden></p>
       <div class="difficulty-list" aria-label="むずかしさ"></div>
@@ -14,7 +14,7 @@ export function selectScreen({ root, song, settings, onSettings, message = '' })
           <span>たたいた 音の大きさ</span><output></output>
           <input type="range" min="0" max="1" step="0.05">
         </label>
-        <button class="calibrate-button" type="button">おとの ずれを なおす</button>
+        <button data-back type="button">もどる</button>
       </div>
     </section>`;
   root.querySelector('h1').textContent = song.title;
@@ -46,9 +46,9 @@ export function selectScreen({ root, song, settings, onSettings, message = '' })
       const notes = root.ownerDocument.createElement('small');
       notes.textContent = difficulty.id === 'easy' ? 'タップ' : 'タップ・どうじ・長おし・スライド';
       button.append(name, lanes, notes);
-      button.addEventListener('click', () => resolve({ difficultyId: difficulty.id }));
+      button.addEventListener('click', () => resolve({ difficultyId: difficulty.id, ready: unlock() }));
       list.append(button);
     }
-    root.querySelector('.calibrate-button').addEventListener('click', () => resolve({ calibrate: true }));
+    root.querySelector('[data-back]').addEventListener('click', () => resolve({}));
   });
 }
