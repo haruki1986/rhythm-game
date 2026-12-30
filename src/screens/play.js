@@ -6,6 +6,7 @@ import { createDancer } from '../play/dancer.js';
 import { bindInput } from '../play/input.js';
 import { createLayout } from '../play/layout.js';
 import { createNotesView } from '../play/notes-view.js';
+import { stageColor } from './item-art.js';
 
 const GRADES = { great: 'すごい', good: 'いいね', ok: 'おしい', miss: 'みのがし' };
 const SOUND_HELP = 'おとが だせません。もういちど タップしてね。音の大きさと、消音スイッチを たしかめてね。';
@@ -36,7 +37,7 @@ function autoActions(notes) {
   return actions.sort((a, b) => a.t - b.t);
 }
 
-export async function playScreen({ root, engine, song, difficultyId, auto }) {
+export async function playScreen({ root, engine, song, difficultyId, auto, player }) {
   const difficulty = getDifficulty(difficultyId);
   const chart = song.charts[difficultyId];
   const session = createSession(chart, difficulty);
@@ -83,7 +84,8 @@ export async function playScreen({ root, engine, song, difficultyId, auto }) {
   const find = selector => stage.querySelector(selector);
   const notes = createNotesView(find('.stage-notes'));
   const inputSurface = find('.stage-input');
-  const dancer = createDancer(find('.stage-dancer'));
+  const dancer = createDancer(find('.stage-dancer'), player);
+  find('.stage-lights').style.setProperty('--stage-color', stageColor(player?.wearing));
   const governor = createQualityGovernor();
   const title = find('.play-track p');
   const scoreText = find('.play-score');
@@ -181,7 +183,10 @@ export async function playScreen({ root, engine, song, difficultyId, auto }) {
           marks[event.number - 1].classList.add(event.passed ? 'passed' : 'failed');
         } else if (event.kind === 'clear' || event.kind === 'gameover') {
           const { status, score, counts, maxCombo } = session.view();
-          result = { status, score, stars: event.stars ?? 0, counts, maxCombo, short: event.short ?? 0 };
+          result = {
+            status, score, stars: event.stars ?? 0, counts, maxCombo, short: event.short ?? 0,
+            gate: event.number ?? null,
+          };
           phase = 'ending';
           pauseButton.disabled = true;
           unbindInput?.();

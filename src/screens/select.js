@@ -1,6 +1,21 @@
+import { isUnlocked } from '../game/reward.js';
 import { DIFFICULTIES } from '../logic/difficulty.js';
 
-export function selectScreen({ root, song, settings, onSettings, unlock, message = '' }) {
+export function difficultyCard(player, songId, difficultyId, trial = false) {
+  const index = DIFFICULTIES.findIndex(difficulty => difficulty.id === difficultyId);
+  if (!trial && !isUnlocked(player, songId, difficultyId)) {
+    return { locked: true, hint: DIFFICULTIES[index - 1].name + 'を クリアすると ひらくよ' };
+  }
+  const record = !trial && Object.hasOwn(player.records, songId) && player.records[songId][difficultyId];
+  if (record) {
+    const stars = Math.min(record.stars, 3);
+    return { locked: false, hint: record.best.toLocaleString('ja-JP') + ' てん ／ ' +
+      '★'.repeat(stars) + '☆'.repeat(3 - stars) };
+  }
+  return { locked: false, hint: difficultyId === 'easy' ? 'タップ' : 'タップ・どうじ・長おし・スライド' };
+}
+
+export function selectScreen({ root, song, player, trial = !player, settings, onSettings, unlock, message = '' }) {
   root.innerHTML = `
     <section class="page select-page scroll-page">
       <header class="page-heading">
@@ -34,6 +49,7 @@ export function selectScreen({ root, song, settings, onSettings, unlock, message
 
   return new Promise(resolve => {
     for (const difficulty of DIFFICULTIES) {
+      const card = difficultyCard(player, song.id, difficulty.id, trial);
       const button = root.ownerDocument.createElement('button');
       button.type = 'button';
       button.className = 'difficulty-button';
@@ -42,9 +58,15 @@ export function selectScreen({ root, song, settings, onSettings, unlock, message
       name.textContent = difficulty.name;
       const lanes = root.ownerDocument.createElement('span');
       lanes.className = 'lane-count';
-      lanes.textContent = difficulty.lanes + ' レーン';
+      if (card.locked) {
+        button.disabled = true;
+        lanes.classList.add('difficulty-lock');
+        lanes.setAttribute('aria-label', 'とじています');
+      } else {
+        lanes.textContent = difficulty.lanes + ' レーン';
+      }
       const notes = root.ownerDocument.createElement('small');
-      notes.textContent = difficulty.id === 'easy' ? 'タップ' : 'タップ・どうじ・長おし・スライド';
+      notes.textContent = card.hint;
       button.append(name, lanes, notes);
       button.addEventListener('click', () => resolve({ difficultyId: difficulty.id, ready: unlock() }));
       list.append(button);

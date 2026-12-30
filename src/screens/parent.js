@@ -5,6 +5,90 @@ import { makePacks, readPack } from '../library/pack.js';
 import { additionQuestion, checkAddition, packReadReason, reasonText } from './song-details.js';
 import { showMessage } from './songs.js';
 
+export function starterScreen({ root, songs, starterId, effectiveId }) {
+  root.innerHTML = `
+    <section class="page scroll-page">
+      <header class="page-heading"><h1>さいしょの曲</h1></header>
+      <p class="library-note">さいしょから あそべる曲を えらんでね。</p>
+      <div class="song-list" data-choices></div>
+      <footer class="library-footer"><button type="button" data-back>もどる</button></footer>
+    </section>`;
+  const choices = root.querySelector('[data-choices]');
+  const doc = root.ownerDocument;
+  return new Promise(resolve => {
+    function add(id, label, selected) {
+      const button = doc.createElement('button');
+      button.type = 'button';
+      button.className = 'song-button';
+      button.setAttribute('aria-pressed', String(selected));
+      const name = doc.createElement('strong');
+      name.className = 'song-title';
+      name.textContent = label;
+      button.append(name);
+      button.addEventListener('click', () => resolve({ id }));
+      choices.append(button);
+    }
+    const automatic = !songs.some(song => song.id === starterId);
+    add(null, 'いちばん先に 入れた曲', automatic);
+    for (const song of songs) add(song.id, song.title, !automatic && song.id === effectiveId);
+    if (!songs.length) {
+      const empty = doc.createElement('p');
+      empty.className = 'library-note';
+      empty.textContent = 'まだ 曲が 入っていないよ。';
+      choices.append(empty);
+    }
+    root.querySelector('[data-back]').addEventListener('click', () => resolve(null));
+  });
+}
+
+export function removePlayerScreen({ root, players }) {
+  root.innerHTML = `
+    <section class="page scroll-page">
+      <header class="page-heading"><h1>あそぶ子を けす</h1></header>
+      <div class="library-stack" data-players></div>
+      <section class="library-panel library-stack" data-confirm hidden>
+        <h2></h2>
+        <p class="library-note">コインや あそんだ きろくも きえます。</p>
+        <button class="remove-button" type="button" data-remove>けす</button>
+        <button type="button" data-cancel>やめる</button>
+      </section>
+      <footer class="library-footer"><button type="button" data-back>もどる</button></footer>
+    </section>`;
+  const list = root.querySelector('[data-players]');
+  const confirm = root.querySelector('[data-confirm]');
+  const remove = root.querySelector('[data-remove]');
+  let selected;
+  let previousButton;
+  return new Promise(resolve => {
+    for (const player of players) {
+      const button = root.ownerDocument.createElement('button');
+      button.type = 'button';
+      button.className = 'song-button';
+      const name = root.ownerDocument.createElement('strong');
+      name.className = 'song-title';
+      name.textContent = player.name;
+      button.append(name);
+      button.addEventListener('click', () => {
+        selected = player.id;
+        previousButton = button;
+        confirm.querySelector('h2').textContent = player.name + 'を けしますか？';
+        list.hidden = true;
+        confirm.hidden = false;
+        confirm.querySelector('[data-cancel]').focus();
+      });
+      list.append(button);
+    }
+    confirm.querySelector('[data-cancel]').addEventListener('click', () => {
+      selected = undefined;
+      confirm.hidden = true;
+      list.hidden = false;
+      previousButton?.focus();
+    });
+    remove.addEventListener('click', () => { if (selected) resolve(selected); });
+    root.querySelector('[data-back]').addEventListener('click', () => resolve(null));
+  });
+}
+
 export function parentGate({ root }) {
   root.innerHTML = `
     <section class="page scroll-page">
@@ -73,6 +157,9 @@ export function parentScreen({ root, getStore, message = '' }) {
         <button type="button" data-export>曲パックを つくる</button>
         <button type="button" data-manage>入れた曲</button>
         <button type="button" data-calibrate>おとの ずれを なおす</button>
+        <button type="button" data-starter>さいしょの曲</button>
+        <button type="button" data-trial>ぜんぶの むずかしさを ためす</button>
+        <button type="button" data-remove-player>あそぶ子を けす</button>
       </div>
       <p class="screen-message" role="status" hidden></p>
       <button type="button" data-cancel hidden>中止する</button>
@@ -233,7 +320,7 @@ export function parentScreen({ root, getStore, message = '' }) {
   packInput.addEventListener('change', () => importSelection(packInput, addPack));
 
   return new Promise(resolve => {
-    for (const action of ['back', 'export', 'manage', 'calibrate']) {
+    for (const action of ['back', 'export', 'manage', 'calibrate', 'starter', 'trial', 'remove-player']) {
       find(`[data-${action}]`).addEventListener('click', () => resolve(action));
     }
   });

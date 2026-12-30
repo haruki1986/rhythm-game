@@ -396,6 +396,119 @@
     .result-stats .result-combo { grid-column: span 2; }
     .result-stats dd { color: var(--cyan); font-variant-numeric: tabular-nums; font-size: 1.02rem; }
 
+    .collect-page { gap: 10px; }
+    .collect-page .page-heading { margin-bottom: 3px; }
+    .collect-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: end;
+    }
+    .collect-heading h1, .player-row strong, [data-confirm] h2 { overflow-wrap: anywhere; }
+    .coin-count {
+      padding: 8px 10px;
+      border-inline-start: 2px solid var(--amber);
+      background: #17152f;
+      color: var(--amber);
+      font-size: 0.85rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .collect-pair, .player-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .player-row { grid-template-columns: minmax(0, 1fr) auto; }
+    .player-row .song-button span { color: var(--quiet); font-size: 0.78rem; }
+    .player-heroes span { min-height: 56px; }
+    .portrait-stage {
+      display: grid;
+      place-items: center;
+      min-height: clamp(190px, 39dvh, 380px);
+      position: relative;
+      overflow: hidden;
+      clip-path: var(--cut);
+      border-block: 1px solid var(--line);
+      background:
+        linear-gradient(147deg, transparent 30%, #a5dcfc33 30.4%, transparent 31% 73%, #fcc4ed48 73.4%, transparent 74%),
+        repeating-linear-gradient(0deg, transparent 0 29px, #ac98eb1d 30px 31px),
+        radial-gradient(ellipse at 50% 32%, var(--stage-color, #493f72), #171630 76%);
+    }
+    .portrait-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .wardrobe-page .portrait-stage { min-height: clamp(155px, 31dvh, 300px); }
+    .stage-lights {
+      background-color: color-mix(in srgb, var(--stage-color, transparent) 55%, transparent);
+    }
+    .record-stars { grid-column: 1; color: var(--amber); letter-spacing: 0.12em; font-size: 0.85rem; }
+    .song-button.song-locked { background: #211c3a; color: var(--quiet); border-inline-start-color: var(--line); }
+    .song-locked strong { font-size: 1.3rem; }
+    .difficulty-lock {
+      position: relative;
+      margin-inline: 3px;
+      width: 13px;
+      height: 10px;
+      border: 1px solid currentColor;
+    }
+    .difficulty-lock::before {
+      content: '';
+      position: absolute;
+      inset: -7px 2px auto;
+      height: 6px;
+      border: 1px solid currentColor;
+      border-bottom: 0;
+      border-radius: 5px 5px 0 0;
+    }
+    .result-page { justify-content: safe center; }
+    .result-reward { margin-bottom: 12px; }
+    .result-reward strong, .result-reward p { color: var(--amber); }
+    .result-reward p { margin-top: 7px; font-size: 0.86rem; }
+    .result-reward dl, .gacha-details dl {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 5px 12px;
+      margin-top: 7px;
+      color: var(--quiet);
+      font-size: 0.84rem;
+    }
+    .result-reward dd, .gacha-details dd { color: var(--cyan); text-align: end; font-variant-numeric: tabular-nums; }
+    .result-actions [data-gacha] { grid-column: 1 / -1; }
+    .gacha-stage {
+      display: grid;
+      place-items: center;
+      min-height: clamp(158px, 32dvh, 310px);
+      width: 100%;
+      background:
+        linear-gradient(135deg, transparent 30%, #bca6ff22 30.4%, transparent 31% 64%, #63dff23d 64.4%, transparent 65%),
+        radial-gradient(ellipse at center, #464272, #191633 74%);
+      clip-path: var(--cut);
+    }
+    .gacha-stage i {
+      width: 64px;
+      height: 64px;
+      transform: rotate(45deg);
+      background: linear-gradient(155deg, #83efff70, #7258a988);
+      border: 1px solid #b4f5ff;
+      box-shadow: 0 0 22px #74e9ff44, 0 0 0 12px #b5b0ff12, 0 0 0 23px #b5b0ff0e;
+    }
+    .gacha-flash i { animation: gacha-light 1.2s ease both; }
+    @keyframes gacha-light {
+      from { transform: rotate(45deg) scale(0.85); }
+      72% { transform: rotate(135deg) scale(1.2); background: #d4f5ff; box-shadow: 0 0 52px #8ef3ff; }
+      to { transform: rotate(135deg) scale(1.4); }
+    }
+    .gacha-details p { color: var(--amber); font-size: 0.83rem; }
+    .prize-panel { display: grid; justify-items: center; gap: 8px; text-align: center; }
+    .prize-panel h2 { font-size: clamp(19px, 5vw, 28px); }
+    .prize-art { width: 102px; height: 102px; display: grid; place-items: center; }
+    .prize-art svg { width: 82px; }
+    .song-prize-art::before {
+      content: '♪';
+      font-size: 49px;
+      color: var(--cyan);
+      line-height: 1;
+    }
+    .wardrobe-tabs, .wardrobe-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .wardrobe-tabs button, .wardrobe-items button { min-width: 0; padding: 6px; overflow-wrap: anywhere; font-size: 0.78rem; }
+    .wardrobe-items button { display: grid; place-items: center; align-content: center; gap: 4px; min-height: 76px; }
+    .wardrobe-items svg { width: 35px; height: 35px; }
+    button[aria-pressed="true"] { color: var(--cyan); border-color: var(--cyan); background: #25344e; }
+
     @media (max-height: 570px) and (orientation: portrait) {
       .page { padding-block: calc(var(--top) + 6px) calc(var(--bottom) + 6px); }
       .title-page { padding-bottom: calc(var(--bottom) + 20px); }

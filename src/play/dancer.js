@@ -2,8 +2,9 @@ import {
   AmbientLight, BoxGeometry, DirectionalLight, Group, Mesh, MeshLambertMaterial,
   OrthographicCamera, Scene, SphereGeometry, WebGLRenderer,
 } from '../../vendor/three.module.js';
+import { getItem } from '../game/items.js';
 
-export function createDancer(canvas) {
+export function createDancer(canvas, { hero, wearing } = {}) {
   let renderer;
   try {
     const context = canvas.getContext('webgl2', { alpha: true, antialias: false });
@@ -30,13 +31,23 @@ export function createDancer(canvas) {
 
   const box = new BoxGeometry(1, 1, 1);
   const sphere = new SphereGeometry(0.5, 12, 8);
-  const navy = new MeshLambertMaterial({ color: '#22203d' });
-  const white = new MeshLambertMaterial({ color: '#e0ddec' });
-  const skin = new MeshLambertMaterial({ color: '#dba899' });
-  const hair = new MeshLambertMaterial({ color: '#a09297' });
-  const cyan = new MeshLambertMaterial({ color: '#21cedb' });
-  const amber = new MeshLambertMaterial({ color: '#e2a449' });
-  const materials = [navy, white, skin, hair, cyan, amber];
+  const materials = [];
+  function material(color) {
+    const surface = new MeshLambertMaterial({ color });
+    materials.push(surface);
+    return surface;
+  }
+  const colorOf = kind => getItem(wearing?.[kind])?.look.color;
+  const yura = hero === 'yura';
+  const navy = material('#22203d');
+  const skin = material('#dba899');
+  const hair = material(yura ? '#a3574a' : '#a09297');
+  const accent = material(yura ? '#df709d' : '#21cedb');
+  const eyes = material(yura ? '#32bcb3' : '#e2a449');
+  const top = material(colorOf('top') ?? '#22203d');
+  const lining = material(colorOf('top') ?? '#e0ddec');
+  const bottom = material(colorOf('bottom') ?? '#22203d');
+  const shoes = material(colorOf('shoes') ?? '#e0ddec');
 
   function part(parent, geometry, material, x, y, z, w, h, d) {
     const mesh = new Mesh(geometry, material);
@@ -54,37 +65,42 @@ export function createDancer(canvas) {
   }
 
   const body = joint(scene, 0, 3.16);
-  part(body, box, navy, 0, 0.88, 0, 1.36, 1.7, 0.63);
-  part(body, box, white, -0.40, 0.9, 0.02, 0.61, 1.72, 0.68);
-  part(body, box, cyan, 0.64, 0.38, 0.28, 0.07, 0.65, 0.07);
-  part(body, sphere, white, 0, 1.58, -0.2, 1.15, 0.65, 0.75);
+  part(body, box, top, 0, 0.88, 0, 1.36, 1.7, 0.63);
+  part(body, box, lining, -0.40, 0.9, 0.02, 0.61, 1.72, 0.68);
+  part(body, box, accent, 0.64, 0.38, 0.28, 0.07, 0.65, 0.07);
+  part(body, sphere, lining, 0, 1.58, -0.2, 1.15, 0.65, 0.75);
   part(body, box, skin, 0, 1.78, 0, 0.39, 0.37, 0.40);
   const head = joint(body, 0, 2.31);
   head.scale.setScalar(0.8);
   part(head, sphere, skin, 0, 0, 0.04, 0.89, 1, 0.8);
   part(head, sphere, hair, 0, 0.23, -0.08, 1.05, 0.74, 0.92);
   part(head, sphere, hair, -0.22, 0.24, 0.32, 0.37, 0.58, 0.31).rotation.z = -0.5;
-  part(head, sphere, cyan, 0.39, 0.10, 0.03, 0.13, 0.5, 0.38).rotation.z = -0.3;
+  part(head, sphere, accent, 0.39, 0.10, 0.03, 0.13, 0.5, 0.38).rotation.z = -0.3;
+  if (yura) part(head, sphere, hair, -0.42, -0.38, -0.23, 0.37, 1.15, 0.43).rotation.z = -0.32;
+  const headColor = colorOf('head');
+  if (headColor) part(head, sphere, material(headColor), 0, 0.48, 0.01, 1.14, 0.45, 1.04);
+  const accessoryColor = colorOf('accessory');
+  if (accessoryColor) part(body, box, material(accessoryColor), 0, 1.51, 0.35, 0.75, 0.16, 0.12);
   for (const side of [-1, 1]) {
     part(head, box, navy, side * 0.17, 0.04, 0.414, 0.16, 0.055, 0.025);
-    part(head, box, amber, side * 0.16, 0.02, 0.431, 0.065, 0.06, 0.012);
+    part(head, box, eyes, side * 0.16, 0.02, 0.431, 0.065, 0.06, 0.012);
   }
 
   const limbs = [-1, 1].map(side => {
-    const sleeve = side < 0 ? white : navy;
+    const sleeve = side < 0 ? lining : top;
     const arm = joint(body, side * 0.77, 1.44);
     part(arm, box, sleeve, 0, -0.39, 0, 0.44, 0.84, 0.45);
     const elbow = joint(arm, 0, -0.77);
     part(elbow, box, sleeve, 0, -0.30, 0, 0.40, 0.67, 0.40);
-    part(elbow, box, cyan, 0, -0.56, 0, 0.41, 0.10, 0.41);
+    part(elbow, box, accent, 0, -0.56, 0, 0.41, 0.10, 0.41);
     part(elbow, sphere, skin, 0, -0.69, 0, 0.32, 0.31, 0.33);
 
     const leg = joint(body, side * 0.34, 0.11);
-    part(leg, box, navy, 0, -0.76, 0, 0.57, 1.6, 0.62);
+    part(leg, box, bottom, 0, -0.76, 0, 0.57, 1.6, 0.62);
     const knee = joint(leg, 0, -1.46);
-    part(knee, box, navy, 0, -0.63, 0, 0.44, 1.38, 0.48);
-    part(knee, box, white, 0, -1.40, 0.14, 0.52, 0.34, 0.87);
-    part(knee, box, cyan, 0, -1.39, 0.45, 0.50, 0.13, 0.12);
+    part(knee, box, bottom, 0, -0.63, 0, 0.44, 1.38, 0.48);
+    part(knee, box, shoes, 0, -1.40, 0.14, 0.52, 0.34, 0.87);
+    part(knee, box, accent, 0, -1.39, 0.45, 0.50, 0.13, 0.12);
     return { arm, elbow, leg, knee, side };
   });
 
