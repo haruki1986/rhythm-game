@@ -1,0 +1,3995 @@
+{
+  "title": "れんしゅうきょく",
+  "bpm": 120,
+  "offset": 0,
+  "duration": 40,
+  "charts": {
+    "easy": {
+      "lanes": 3,
+      "duration": 40,
+      "bpm": 120,
+      "offset": 0,
+      "notes": [
+        {
+          "type": "tap",
+          "t": 4,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 6,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 7,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 8,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 9,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 10,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 11,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 12,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 13,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 14,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 15,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 16,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 17,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 18,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 19,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 20,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 21,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 22,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 23,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 24,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 26,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 27,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 28,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 29,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 30,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 31,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 32,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 33,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 34,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 35,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 36,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 37,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 38,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 39,
+          "lane": 0
+        }
+      ]
+    },
+    "normal": {
+      "lanes": 4,
+      "duration": 40,
+      "bpm": 120,
+      "offset": 0,
+      "notes": [
+        {
+          "type": "hold",
+          "t": 4,
+          "lane": 0,
+          "end": 4.9375
+        },
+        {
+          "type": "tap",
+          "t": 4,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 4.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 5,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 5.5,
+          "lane": 3
+        },
+        {
+          "type": "slide",
+          "t": 6,
+          "lane": 1,
+          "end": 6.9375,
+          "path": [
+            {
+              "t": 6,
+              "lane": 1
+            },
+            {
+              "t": 6.9375,
+              "lane": 2
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 6,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 6.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 7,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 7.5,
+          "lane": 0
+        },
+        {
+          "type": "hold",
+          "t": 8,
+          "lane": 2,
+          "end": 8.9375
+        },
+        {
+          "type": "tap",
+          "t": 8,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 8.5,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 9,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 9.5,
+          "lane": 1
+        },
+        {
+          "type": "slide",
+          "t": 10,
+          "lane": 3,
+          "end": 10.9375,
+          "path": [
+            {
+              "t": 10,
+              "lane": 3
+            },
+            {
+              "t": 10.9375,
+              "lane": 2
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 10,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 10.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 11,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 11.5,
+          "lane": 2
+        },
+        {
+          "type": "hold",
+          "t": 12,
+          "lane": 0,
+          "end": 12.9375
+        },
+        {
+          "type": "tap",
+          "t": 12,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 12.5,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 13,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 13.5,
+          "lane": 3
+        },
+        {
+          "type": "slide",
+          "t": 14,
+          "lane": 1,
+          "end": 14.9375,
+          "path": [
+            {
+              "t": 14,
+              "lane": 1
+            },
+            {
+              "t": 14.9375,
+              "lane": 2
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 14,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 14.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 15,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 15.5,
+          "lane": 0
+        },
+        {
+          "type": "hold",
+          "t": 16,
+          "lane": 2,
+          "end": 16.9375
+        },
+        {
+          "type": "tap",
+          "t": 16,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 16.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 17,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 17.5,
+          "lane": 1
+        },
+        {
+          "type": "slide",
+          "t": 18,
+          "lane": 3,
+          "end": 18.9375,
+          "path": [
+            {
+              "t": 18,
+              "lane": 3
+            },
+            {
+              "t": 18.9375,
+              "lane": 2
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 18,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 18.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 19,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 19.5,
+          "lane": 2
+        },
+        {
+          "type": "hold",
+          "t": 20,
+          "lane": 0,
+          "end": 20.9375
+        },
+        {
+          "type": "tap",
+          "t": 20,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 20.5,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 21,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 21.5,
+          "lane": 3
+        },
+        {
+          "type": "slide",
+          "t": 22,
+          "lane": 1,
+          "end": 22.9375,
+          "path": [
+            {
+              "t": 22,
+              "lane": 1
+            },
+            {
+              "t": 22.9375,
+              "lane": 2
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 22,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 22.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 23,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 23.5,
+          "lane": 0
+        },
+        {
+          "type": "hold",
+          "t": 24,
+          "lane": 2,
+          "end": 24.9375
+        },
+        {
+          "type": "tap",
+          "t": 24,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 24.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 25.5,
+          "lane": 1
+        },
+        {
+          "type": "slide",
+          "t": 26,
+          "lane": 3,
+          "end": 26.9375,
+          "path": [
+            {
+              "t": 26,
+              "lane": 3
+            },
+            {
+              "t": 26.9375,
+              "lane": 2
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 26,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 26.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 27,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 27.5,
+          "lane": 2
+        },
+        {
+          "type": "hold",
+          "t": 28,
+          "lane": 0,
+          "end": 28.9375
+        },
+        {
+          "type": "tap",
+          "t": 28,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 28.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 29,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 29.5,
+          "lane": 3
+        },
+        {
+          "type": "slide",
+          "t": 30,
+          "lane": 1,
+          "end": 30.9375,
+          "path": [
+            {
+              "t": 30,
+              "lane": 1
+            },
+            {
+              "t": 30.9375,
+              "lane": 2
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 30,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 30.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 31,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 31.5,
+          "lane": 0
+        },
+        {
+          "type": "hold",
+          "t": 32,
+          "lane": 2,
+          "end": 32.9375
+        },
+        {
+          "type": "tap",
+          "t": 32,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 32.5,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 33,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 33.5,
+          "lane": 1
+        },
+        {
+          "type": "slide",
+          "t": 34,
+          "lane": 3,
+          "end": 34.9375,
+          "path": [
+            {
+              "t": 34,
+              "lane": 3
+            },
+            {
+              "t": 34.9375,
+              "lane": 2
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 34,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 34.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 35,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 35.5,
+          "lane": 2
+        },
+        {
+          "type": "hold",
+          "t": 36,
+          "lane": 0,
+          "end": 36.9375
+        },
+        {
+          "type": "tap",
+          "t": 36,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 36.5,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 37,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 37.5,
+          "lane": 3
+        },
+        {
+          "type": "slide",
+          "t": 38,
+          "lane": 1,
+          "end": 38.9375,
+          "path": [
+            {
+              "t": 38,
+              "lane": 1
+            },
+            {
+              "t": 38.9375,
+              "lane": 2
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 38,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 38.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 39,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 39.5,
+          "lane": 0
+        }
+      ]
+    },
+    "hard": {
+      "lanes": 5,
+      "duration": 40,
+      "bpm": 120,
+      "offset": 0,
+      "notes": [
+        {
+          "type": "hold",
+          "t": 4,
+          "lane": 0,
+          "end": 4.9375
+        },
+        {
+          "type": "tap",
+          "t": 4,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 4.25,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 4.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 4.75,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 5,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 5.25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 5.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 5.75,
+          "lane": 2
+        },
+        {
+          "type": "slide",
+          "t": 6,
+          "lane": 1,
+          "end": 6.9375,
+          "path": [
+            {
+              "t": 6,
+              "lane": 1
+            },
+            {
+              "t": 6.9375,
+              "lane": 2
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 6,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 6.25,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 6.5,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 6.75,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 7,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 7.25,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 7.5,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 7.75,
+          "lane": 3
+        },
+        {
+          "type": "hold",
+          "t": 8,
+          "lane": 2,
+          "end": 8.9375
+        },
+        {
+          "type": "tap",
+          "t": 8,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 8.25,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 8.5,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 8.75,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 9,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 9.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 9.5,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 9.75,
+          "lane": 4
+        },
+        {
+          "type": "slide",
+          "t": 10,
+          "lane": 3,
+          "end": 10.9375,
+          "path": [
+            {
+              "t": 10,
+              "lane": 3
+            },
+            {
+              "t": 10.9375,
+              "lane": 4
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 10,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 10.25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 10.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 10.75,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 11,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 11.25,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 11.5,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 11.75,
+          "lane": 0
+        },
+        {
+          "type": "hold",
+          "t": 12,
+          "lane": 4,
+          "end": 12.9375
+        },
+        {
+          "type": "tap",
+          "t": 12,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 12.25,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 12.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 12.75,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 13,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 13.25,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 13.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 13.75,
+          "lane": 1
+        },
+        {
+          "type": "slide",
+          "t": 14,
+          "lane": 0,
+          "end": 14.9375,
+          "path": [
+            {
+              "t": 14,
+              "lane": 0
+            },
+            {
+              "t": 14.9375,
+              "lane": 1
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 14,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 14.25,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 14.5,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 14.75,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 15,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 15.25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 15.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 15.75,
+          "lane": 2
+        },
+        {
+          "type": "hold",
+          "t": 16,
+          "lane": 1,
+          "end": 16.9375
+        },
+        {
+          "type": "tap",
+          "t": 16,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 16.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 16.5,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 16.75,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 17,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 17.25,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 17.5,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 17.75,
+          "lane": 3
+        },
+        {
+          "type": "slide",
+          "t": 18,
+          "lane": 2,
+          "end": 18.9375,
+          "path": [
+            {
+              "t": 18,
+              "lane": 2
+            },
+            {
+              "t": 18.9375,
+              "lane": 3
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 18,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 18.25,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 18.5,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 18.75,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 19,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 19.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 19.5,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 19.75,
+          "lane": 4
+        },
+        {
+          "type": "hold",
+          "t": 20,
+          "lane": 3,
+          "end": 20.9375
+        },
+        {
+          "type": "tap",
+          "t": 20,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 20.25,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 20.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 20.75,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 21,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 21.25,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 21.5,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 21.75,
+          "lane": 0
+        },
+        {
+          "type": "slide",
+          "t": 22,
+          "lane": 4,
+          "end": 22.9375,
+          "path": [
+            {
+              "t": 22,
+              "lane": 4
+            },
+            {
+              "t": 22.9375,
+              "lane": 3
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 22,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 22.25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 22.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 22.75,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 23,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 23.25,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 23.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 23.75,
+          "lane": 1
+        },
+        {
+          "type": "hold",
+          "t": 24,
+          "lane": 0,
+          "end": 24.9375
+        },
+        {
+          "type": "tap",
+          "t": 24,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 24.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 24.5,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 24.75,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 25,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 25.25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 25.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 25.75,
+          "lane": 2
+        },
+        {
+          "type": "slide",
+          "t": 26,
+          "lane": 1,
+          "end": 26.9375,
+          "path": [
+            {
+              "t": 26,
+              "lane": 1
+            },
+            {
+              "t": 26.9375,
+              "lane": 2
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 26,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 26.25,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 26.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 26.75,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 27,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 27.25,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 27.5,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 27.75,
+          "lane": 3
+        },
+        {
+          "type": "hold",
+          "t": 28,
+          "lane": 2,
+          "end": 28.9375
+        },
+        {
+          "type": "tap",
+          "t": 28,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 28.25,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 28.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 28.75,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 29,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 29.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 29.5,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 29.75,
+          "lane": 4
+        },
+        {
+          "type": "slide",
+          "t": 30,
+          "lane": 3,
+          "end": 30.9375,
+          "path": [
+            {
+              "t": 30,
+              "lane": 3
+            },
+            {
+              "t": 30.9375,
+              "lane": 4
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 30,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 30.25,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 30.5,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 30.75,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 31,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 31.25,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 31.5,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 31.75,
+          "lane": 0
+        },
+        {
+          "type": "hold",
+          "t": 32,
+          "lane": 4,
+          "end": 32.9375
+        },
+        {
+          "type": "tap",
+          "t": 32,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 32.25,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 32.5,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 32.75,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 33,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 33.25,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 33.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 33.75,
+          "lane": 1
+        },
+        {
+          "type": "slide",
+          "t": 34,
+          "lane": 0,
+          "end": 34.9375,
+          "path": [
+            {
+              "t": 34,
+              "lane": 0
+            },
+            {
+              "t": 34.9375,
+              "lane": 1
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 34,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 34.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 34.5,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 34.75,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 35,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 35.25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 35.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 35.75,
+          "lane": 2
+        },
+        {
+          "type": "hold",
+          "t": 36,
+          "lane": 1,
+          "end": 36.9375
+        },
+        {
+          "type": "tap",
+          "t": 36,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 36.25,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 36.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 36.75,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 37,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 37.25,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 37.5,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 37.75,
+          "lane": 3
+        },
+        {
+          "type": "slide",
+          "t": 38,
+          "lane": 2,
+          "end": 38.9375,
+          "path": [
+            {
+              "t": 38,
+              "lane": 2
+            },
+            {
+              "t": 38.9375,
+              "lane": 3
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 38,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 38.25,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 38.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 38.75,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 39,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 39.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 39.5,
+          "lane": 3
+        }
+      ]
+    },
+    "extreme": {
+      "lanes": 5,
+      "duration": 40,
+      "bpm": 120,
+      "offset": 0,
+      "notes": [
+        {
+          "type": "hold",
+          "t": 4,
+          "lane": 0,
+          "end": 4.9375
+        },
+        {
+          "type": "tap",
+          "t": 4,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 4.125,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 4.25,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 4.375,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 4.5,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 4.75,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 5.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 5.5,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 5.75,
+          "lane": 4
+        },
+        {
+          "type": "slide",
+          "t": 6,
+          "lane": 1,
+          "end": 6.9375,
+          "path": [
+            {
+              "t": 6,
+              "lane": 1
+            },
+            {
+              "t": 6.9375,
+              "lane": 2
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 6,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 6.25,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 6.5,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 6.75,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 7,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 7.25,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 7.5,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 7.75,
+          "lane": 3
+        },
+        {
+          "type": "hold",
+          "t": 8,
+          "lane": 2,
+          "end": 8.9375
+        },
+        {
+          "type": "tap",
+          "t": 8,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 8.125,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 8.25,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 8.375,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 8.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 8.75,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 9,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 9.25,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 9.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 9.75,
+          "lane": 1
+        },
+        {
+          "type": "slide",
+          "t": 10,
+          "lane": 3,
+          "end": 10.9375,
+          "path": [
+            {
+              "t": 10,
+              "lane": 3
+            },
+            {
+              "t": 10.9375,
+              "lane": 4
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 10,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 10.25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 10.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 10.75,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 11,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 11.25,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 11.5,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 11.75,
+          "lane": 0
+        },
+        {
+          "type": "hold",
+          "t": 12,
+          "lane": 4,
+          "end": 12.9375
+        },
+        {
+          "type": "tap",
+          "t": 12,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 12.125,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 12.25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 12.375,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 12.5,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 12.75,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 13,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 13.25,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 13.5,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 13.75,
+          "lane": 3
+        },
+        {
+          "type": "slide",
+          "t": 14,
+          "lane": 0,
+          "end": 14.9375,
+          "path": [
+            {
+              "t": 14,
+              "lane": 0
+            },
+            {
+              "t": 14.9375,
+              "lane": 1
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 14,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 14.125,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 14.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 14.375,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 14.5,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 14.75,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 15,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 15.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 15.5,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 15.75,
+          "lane": 4
+        },
+        {
+          "type": "hold",
+          "t": 16,
+          "lane": 1,
+          "end": 16.9375
+        },
+        {
+          "type": "tap",
+          "t": 16,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 16.125,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 16.25,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 16.375,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 16.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 16.75,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 17,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 17.25,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 17.5,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 17.75,
+          "lane": 0
+        },
+        {
+          "type": "slide",
+          "t": 18,
+          "lane": 2,
+          "end": 18.9375,
+          "path": [
+            {
+              "t": 18,
+              "lane": 2
+            },
+            {
+              "t": 18.9375,
+              "lane": 3
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 18,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 18.125,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 18.25,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 18.375,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 18.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 18.75,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 19,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 19.25,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 19.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 19.75,
+          "lane": 1
+        },
+        {
+          "type": "hold",
+          "t": 20,
+          "lane": 3,
+          "end": 20.9375
+        },
+        {
+          "type": "tap",
+          "t": 20,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 20.125,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 20.25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 20.375,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 20.5,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 20.75,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 21,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 21.25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 21.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 21.75,
+          "lane": 2
+        },
+        {
+          "type": "slide",
+          "t": 22,
+          "lane": 4,
+          "end": 22.9375,
+          "path": [
+            {
+              "t": 22,
+              "lane": 4
+            },
+            {
+              "t": 22.9375,
+              "lane": 3
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 22,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 22.125,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 22.25,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 22.375,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 22.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 22.75,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 23,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 23.25,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 23.5,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 23.75,
+          "lane": 3
+        },
+        {
+          "type": "hold",
+          "t": 24,
+          "lane": 0,
+          "end": 24.9375
+        },
+        {
+          "type": "tap",
+          "t": 24,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 24.125,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 24.25,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 24.375,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 24.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 24.75,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 25,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 25.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 25.5,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 25.75,
+          "lane": 4
+        },
+        {
+          "type": "slide",
+          "t": 26,
+          "lane": 1,
+          "end": 26.9375,
+          "path": [
+            {
+              "t": 26,
+              "lane": 1
+            },
+            {
+              "t": 26.9375,
+              "lane": 2
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 26,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 26.125,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 26.25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 26.375,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 26.5,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 26.75,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 27,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 27.25,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 27.5,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 27.75,
+          "lane": 0
+        },
+        {
+          "type": "hold",
+          "t": 28,
+          "lane": 2,
+          "end": 28.9375
+        },
+        {
+          "type": "tap",
+          "t": 28,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 28.125,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 28.25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 28.375,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 28.5,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 28.75,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 29,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 29.25,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 29.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 29.75,
+          "lane": 1
+        },
+        {
+          "type": "slide",
+          "t": 30,
+          "lane": 3,
+          "end": 30.9375,
+          "path": [
+            {
+              "t": 30,
+              "lane": 3
+            },
+            {
+              "t": 30.9375,
+              "lane": 4
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 30,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 30.125,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 30.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 30.375,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 30.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 30.75,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 31,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 31.25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 31.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 31.75,
+          "lane": 2
+        },
+        {
+          "type": "hold",
+          "t": 32,
+          "lane": 4,
+          "end": 32.9375
+        },
+        {
+          "type": "tap",
+          "t": 32,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 32.125,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 32.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 32.375,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 32.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 32.75,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 33,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 33.25,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 33.5,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 33.75,
+          "lane": 3
+        },
+        {
+          "type": "slide",
+          "t": 34,
+          "lane": 0,
+          "end": 34.9375,
+          "path": [
+            {
+              "t": 34,
+              "lane": 0
+            },
+            {
+              "t": 34.9375,
+              "lane": 1
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 34,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 34.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 34.5,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 34.75,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 35,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 35.25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 35.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 35.75,
+          "lane": 2
+        },
+        {
+          "type": "hold",
+          "t": 36,
+          "lane": 1,
+          "end": 36.9375
+        },
+        {
+          "type": "tap",
+          "t": 36,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 36.125,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 36.25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 36.375,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 36.5,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 36.75,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 37,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 37.25,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 37.5,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 37.75,
+          "lane": 0
+        },
+        {
+          "type": "slide",
+          "t": 38,
+          "lane": 2,
+          "end": 38.9375,
+          "path": [
+            {
+              "t": 38,
+              "lane": 2
+            },
+            {
+              "t": 38.9375,
+              "lane": 3
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 38,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 38.25,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 38.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 38.75,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 39,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 39.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 39.5,
+          "lane": 3
+        }
+      ]
+    },
+    "legend": {
+      "lanes": 6,
+      "duration": 40,
+      "bpm": 120,
+      "offset": 0,
+      "notes": [
+        {
+          "type": "slide",
+          "t": 4,
+          "lane": 0,
+          "end": 4.9375,
+          "path": [
+            {
+              "t": 4,
+              "lane": 0
+            },
+            {
+              "t": 4.9375,
+              "lane": 1
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 4,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 4.125,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 4.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 4.375,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 4.5,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 4.75,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 5.25,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 5.5,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 5.75,
+          "lane": 3
+        },
+        {
+          "type": "hold",
+          "t": 6,
+          "lane": 1,
+          "end": 6.9375
+        },
+        {
+          "type": "tap",
+          "t": 6,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 6.25,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 6.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 6.75,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 7,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 7.25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 7.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 7.75,
+          "lane": 2
+        },
+        {
+          "type": "slide",
+          "t": 8,
+          "lane": 2,
+          "end": 8.9375,
+          "path": [
+            {
+              "t": 8,
+              "lane": 2
+            },
+            {
+              "t": 8.9375,
+              "lane": 3
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 8,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 8.125,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 8.25,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 8.375,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 8.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 8.75,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 9,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 9.25,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 9.5,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 9.75,
+          "lane": 5
+        },
+        {
+          "type": "slide",
+          "t": 10,
+          "lane": 3,
+          "end": 10.9375,
+          "path": [
+            {
+              "t": 10,
+              "lane": 3
+            },
+            {
+              "t": 10.9375,
+              "lane": 4
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 10,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 10.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 10.5,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 10.75,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 11,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 11.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 11.5,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 11.75,
+          "lane": 4
+        },
+        {
+          "type": "hold",
+          "t": 12,
+          "lane": 4,
+          "end": 12.9375
+        },
+        {
+          "type": "tap",
+          "t": 12,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 12.125,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 12.25,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 12.375,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 12.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 12.75,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 13,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 13.25,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 13.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 13.75,
+          "lane": 1
+        },
+        {
+          "type": "slide",
+          "t": 14,
+          "lane": 5,
+          "end": 14.9375,
+          "path": [
+            {
+              "t": 14,
+              "lane": 5
+            },
+            {
+              "t": 14.9375,
+              "lane": 4
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 14,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 14.125,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 14.25,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 14.375,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 14.5,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 14.75,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 15,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 15.25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 15.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 15.75,
+          "lane": 2
+        },
+        {
+          "type": "slide",
+          "t": 16,
+          "lane": 0,
+          "end": 16.9375,
+          "path": [
+            {
+              "t": 16,
+              "lane": 0
+            },
+            {
+              "t": 16.9375,
+              "lane": 1
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 16,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 16.125,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 16.25,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 16.375,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 16.5,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 16.625,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 16.75,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 16.875,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 17,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 17.125,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 17.25,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 17.375,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 17.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 17.75,
+          "lane": 1
+        },
+        {
+          "type": "hold",
+          "t": 18,
+          "lane": 1,
+          "end": 18.9375
+        },
+        {
+          "type": "tap",
+          "t": 18,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 18.125,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 18.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 18.375,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 18.5,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 18.625,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 18.75,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 18.875,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 19,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 19.125,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 19.25,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 19.375,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 19.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 19.75,
+          "lane": 2
+        },
+        {
+          "type": "slide",
+          "t": 20,
+          "lane": 2,
+          "end": 20.9375,
+          "path": [
+            {
+              "t": 20,
+              "lane": 2
+            },
+            {
+              "t": 20.9375,
+              "lane": 3
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 20,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 20.125,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 20.25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 20.375,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 20.5,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 20.625,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 20.75,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 20.875,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 21,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 21.125,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 21.25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 21.375,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 21.5,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 21.75,
+          "lane": 3
+        },
+        {
+          "type": "slide",
+          "t": 22,
+          "lane": 3,
+          "end": 22.9375,
+          "path": [
+            {
+              "t": 22,
+              "lane": 3
+            },
+            {
+              "t": 22.9375,
+              "lane": 4
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 22,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 22.125,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 22.25,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 22.375,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 22.5,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 22.625,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 22.75,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 22.875,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 23,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 23.125,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 23.25,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 23.375,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 23.5,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 23.75,
+          "lane": 4
+        },
+        {
+          "type": "hold",
+          "t": 24,
+          "lane": 4,
+          "end": 24.9375
+        },
+        {
+          "type": "tap",
+          "t": 24,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 24.125,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 24.25,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 24.375,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 24.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 24.625,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 24.75,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 24.875,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 25.125,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 25.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 25.375,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 25.5,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 25.75,
+          "lane": 5
+        },
+        {
+          "type": "slide",
+          "t": 26,
+          "lane": 5,
+          "end": 26.9375,
+          "path": [
+            {
+              "t": 26,
+              "lane": 5
+            },
+            {
+              "t": 26.9375,
+              "lane": 4
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 26,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 26.125,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 26.25,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 26.375,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 26.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 26.625,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 26.75,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 26.875,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 27,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 27.125,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 27.25,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 27.375,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 27.5,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 27.75,
+          "lane": 0
+        },
+        {
+          "type": "slide",
+          "t": 28,
+          "lane": 0,
+          "end": 28.9375,
+          "path": [
+            {
+              "t": 28,
+              "lane": 0
+            },
+            {
+              "t": 28.9375,
+              "lane": 1
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 28,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 28.125,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 28.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 28.375,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 28.5,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 28.625,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 28.75,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 28.875,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 29,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 29.125,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 29.25,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 29.375,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 29.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 29.75,
+          "lane": 1
+        },
+        {
+          "type": "hold",
+          "t": 30,
+          "lane": 1,
+          "end": 30.9375
+        },
+        {
+          "type": "tap",
+          "t": 30,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 30.125,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 30.25,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 30.375,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 30.5,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 30.625,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 30.75,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 30.875,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 31,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 31.125,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 31.25,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 31.375,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 31.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 31.75,
+          "lane": 2
+        },
+        {
+          "type": "slide",
+          "t": 32,
+          "lane": 2,
+          "end": 32.9375,
+          "path": [
+            {
+              "t": 32,
+              "lane": 2
+            },
+            {
+              "t": 32.9375,
+              "lane": 3
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 32,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 32.125,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 32.25,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 32.375,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 32.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 32.75,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 33,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 33.25,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 33.5,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 33.75,
+          "lane": 5
+        },
+        {
+          "type": "slide",
+          "t": 34,
+          "lane": 3,
+          "end": 34.9375,
+          "path": [
+            {
+              "t": 34,
+              "lane": 3
+            },
+            {
+              "t": 34.9375,
+              "lane": 4
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 34,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 34.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 34.5,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 34.75,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 35,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 35.25,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 35.5,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 35.75,
+          "lane": 4
+        },
+        {
+          "type": "hold",
+          "t": 36,
+          "lane": 4,
+          "end": 36.9375
+        },
+        {
+          "type": "tap",
+          "t": 36,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 36.125,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 36.25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 36.375,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 36.5,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 36.75,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 37,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 37.25,
+          "lane": 5
+        },
+        {
+          "type": "tap",
+          "t": 37.5,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 37.75,
+          "lane": 1
+        },
+        {
+          "type": "slide",
+          "t": 38,
+          "lane": 5,
+          "end": 38.9375,
+          "path": [
+            {
+              "t": 38,
+              "lane": 5
+            },
+            {
+              "t": 38.9375,
+              "lane": 4
+            }
+          ]
+        },
+        {
+          "type": "tap",
+          "t": 38,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 38.25,
+          "lane": 0
+        },
+        {
+          "type": "tap",
+          "t": 38.5,
+          "lane": 1
+        },
+        {
+          "type": "tap",
+          "t": 38.75,
+          "lane": 2
+        },
+        {
+          "type": "tap",
+          "t": 39,
+          "lane": 3
+        },
+        {
+          "type": "tap",
+          "t": 39.25,
+          "lane": 4
+        },
+        {
+          "type": "tap",
+          "t": 39.5,
+          "lane": 5
+        }
+      ]
+    }
+  }
+}
