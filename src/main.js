@@ -21,13 +21,15 @@ import { reasonText } from './screens/song-details.js';
 import { resolveStarter, songListScreen } from './screens/songs.js';
 import { SOUND_ERROR, titleScreen } from './screens/title.js';
 import { wardrobeScreen } from './screens/wardrobe.js';
+import { createDebugBackup, DEBUG_CHANGES } from './game/debug.js';
+import { debugScreen } from './screens/debug.js';
 import { sceneImage } from './screens/item-art.js';
 import { loadSettings, saveSettings } from './settings.js';
 
 const root = document.querySelector('#app');
 const orientation = window.matchMedia('(orientation: landscape) and (max-height: 600px)');
 const rotate = document.querySelector('#rotate');
-const auto = new URLSearchParams(location.search).get('auto') === '1';
+let auto = new URLSearchParams(location.search).get('auto') === '1';
 const practiceChart = new URL('./songs/practice/charts.json', import.meta.url);
 const practiceAudio = new URL('./songs/practice/song.wav', import.meta.url);
 const practice = { id: PRACTICE_ID, title: 'れんしゅうきょく', duration: 40 };
@@ -242,6 +244,49 @@ async function editStoredSong(store, id, chartTools) {
   }
 }
 
+async function debugRoom(playerId) {
+  const backup = createDebugBackup(storage);
+  const shows = {
+    normal: { id: 'shoes-high-tops' }, rare: { id: 'shoes-platform-sneakers' }, super: { id: 'shoes-glow-sneakers' },
+    promoted: { id: 'shoes-glow-sneakers', promoted: true }, song: { type: 'song', id: PRACTICE_ID },
+    duplicate: { id: 'shoes-high-tops', duplicate: true },
+  };
+  let message = '';
+  while (true) {
+    const player = findPlayer(saves.load(), playerId);
+    if (!player) return;
+    const { songs } = await readLibrary();
+    const action = await debugScreen({
+      root, player, songCount: songs.length, auto, canRestore: backup.has(playerId), message,
+    });
+    message = '';
+    if (action === 'back') return;
+    if (action === 'auto') {
+      auto = !auto;
+    } else if (action === 'restore') {
+      const before = backup.get(playerId);
+      showScene(await updatePlayer(playerId, () => before));
+      backup.clear(playerId);
+      message = 'さわる前の きろくに もどしました。';
+    } else if (action.startsWith('show:')) {
+      const { promoted = false, duplicate = false, type = 'item', id } = shows[action.slice(5)];
+      const song = type === 'song' ? practice : undefined;
+      engine.unlock();
+      bgm.stop();
+      await gachaPrizeScreen({
+        root, result: { type, id, duplicate, refund: 0 }, song, player, random: () => promoted ? 0 : 1,
+        context: engine.context, loadPreview: previewLoader(song),
+      });
+      bgm.play();
+    } else if (!backup.keep(player)) {
+      message = 'さわる前の きろくを のこせないので、変えませんでした。';
+    } else {
+      showScene(await updatePlayer(playerId, latest => DEBUG_CHANGES[action](latest, songs.map(song => song.id))));
+      message = '変えました。';
+    }
+  }
+}
+
 async function parentMenu(playerId) {
   if (!await parentGate({ root })) return;
   let message = '';
@@ -256,6 +301,8 @@ async function parentMenu(playerId) {
         bgm.play();
       } else if (action === 'trial') {
         await chooseDifficulty(practice, playerId, { trial: true });
+      } else if (action === 'debug') {
+        await debugRoom(playerId);
       } else if (action === 'remove-player') {
         const id = await removePlayerScreen({ root, players: saves.load().players });
         if (!id) continue;

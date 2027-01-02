@@ -159,6 +159,7 @@ export function parentScreen({ root, getStore, message = '' }) {
         <button type="button" data-calibrate>おとの ずれを なおす</button>
         <button type="button" data-starter>さいしょの曲</button>
         <button type="button" data-trial>ぜんぶの むずかしさを ためす</button>
+        <button type="button" data-debug>デバッグルーム</button>
         <button type="button" data-remove-player>あそぶ子を けす</button>
       </div>
       <p class="screen-message" role="status" hidden></p>
@@ -320,7 +321,7 @@ export function parentScreen({ root, getStore, message = '' }) {
   packInput.addEventListener('change', () => importSelection(packInput, addPack));
 
   return new Promise(resolve => {
-    for (const action of ['back', 'export', 'manage', 'calibrate', 'starter', 'trial', 'remove-player']) {
+    for (const action of ['back', 'export', 'manage', 'calibrate', 'starter', 'trial', 'debug', 'remove-player']) {
       find(`[data-${action}]`).addEventListener('click', () => resolve(action));
     }
   });

@@ -807,3 +807,8 @@ button[aria-pressed="true"] { color: var(--cyan); border-color: var(--cyan); bac
 .home-status { display: flex; align-items: center; gap: 6px; }
 .home-status .music-button { min-height: 44px; padding: 4px 10px; font-size: .78rem; white-space: nowrap; }
 .home-status .music-button[aria-pressed="false"] { opacity: .65; }
+
+.debug-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.debug-page .library-panel { display: grid; gap: 8px; }
+.debug-page .library-panel h2 { margin: 0; font-size: .95rem; }
+.debug-page button { min-width: 0; font-size: .82rem; }
