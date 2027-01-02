@@ -6,7 +6,6 @@ import { createHero } from '../play/hero.js';
 import { bindInput } from '../play/input.js';
 import { createLayout } from '../play/layout.js';
 import { createNotesView } from '../play/notes-view.js';
-import { stageColor } from './item-art.js';
 
 const GRADES = { great: 'すごい', good: 'いいね', ok: 'おしい', miss: 'みのがし' };
 const HIT_STRENGTH = { great: 1, good: 0.69, ok: 0.46 };
@@ -57,7 +56,6 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
 
   root.innerHTML = `
     <section class="play-screen" aria-label="えんそう">
-      <div class="stage-tint" aria-hidden="true"></div>
       <div class="stage-hero" aria-hidden="true"><canvas></canvas></div>
       <canvas class="stage-notes" aria-hidden="true"></canvas>
       <div class="stage-input" aria-hidden="true"></div>
@@ -89,8 +87,9 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
   const find = selector => stage.querySelector(selector);
   const notes = createNotesView(find('.stage-notes'));
   const inputSurface = find('.stage-input');
-  const hero = createHero(find('.stage-hero canvas'), { hero: player?.hero ?? 'hibiki', framing: 'full' });
-  stage.style.setProperty('--stage-color', stageColor(player?.wearing));
+  const hero = createHero(find('.stage-hero canvas'), {
+    hero: player?.hero ?? 'hibiki', framing: 'full', wearing: player?.wearing,
+  });
   const governor = createQualityGovernor();
   const title = find('.play-track p');
   const scoreText = find('.play-score');

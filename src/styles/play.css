@@ -12,13 +12,7 @@
   overflow: hidden;
   touch-action: none;
   color: #fff4ff;
-  background: #10132e url("../assets/stage.webp") center / cover no-repeat;
-}
-.stage-tint {
-  position: absolute;
-  inset: 0;
-  background-color: color-mix(in srgb, var(--stage-color, transparent) 19%, transparent);
-  pointer-events: none;
+  background: #10132e var(--scene, url("../assets/stage.webp")) center / cover no-repeat;
 }
 .stage-notes, .stage-input {
   position: absolute;

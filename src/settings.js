@@ -1,5 +1,5 @@
 const KEY = 'rhythm:settings';
-const DEFAULTS = { offset: 0, tapVolume: 0.6 };
+const DEFAULTS = { offset: 0, tapVolume: 0.6, music: true };
 
 function normalize(settings) {
   const { offset, tapVolume } = settings ?? {};
@@ -7,7 +7,7 @@ function normalize(settings) {
       !Number.isFinite(tapVolume) || tapVolume < 0 || tapVolume > 1) {
     return { ...DEFAULTS };
   }
-  return { offset, tapVolume };
+  return { offset, tapVolume, music: settings.music !== false };
 }
 
 export function loadSettings(storage) {

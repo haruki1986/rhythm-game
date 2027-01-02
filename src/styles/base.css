@@ -341,7 +341,7 @@ button[aria-pressed="true"] { color: var(--cyan); border-color: var(--cyan); bac
 
 /* ステージを使うメニューと、文字を読むための暗い幕。 */
 #app:has(> .page) {
-  background: #0c1028 url("../assets/stage.webp") center / cover no-repeat;
+  background: #0c1028 var(--scene, url("../assets/stage.webp")) center / cover no-repeat;
 }
 .page {
   --plate-cut: polygon(15px 0, calc(100% - 15px) 0, 100% 15px,
@@ -761,7 +761,7 @@ button[aria-pressed="true"] { color: var(--cyan); border-color: var(--cyan); bac
 .wardrobe-preview { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: 6px; }
 .wardrobe-page .portrait-stage {
   min-height: clamp(170px, 34dvh, 350px);
-  background: radial-gradient(ellipse, #66baf550, #2d224e2b 76%, transparent);
+  background: #10132e url("../assets/stage.webp") center 30% / cover no-repeat;
 }
 .wardrobe-wearing { padding: 8px; }
 .wardrobe-wearing .library-note { font-size: .72rem; }
@@ -803,3 +803,7 @@ button[aria-pressed="true"] { color: var(--cyan); border-color: var(--cyan); bac
 @media (max-height: 640px) and (orientation: portrait) {
   .select-page .jacket-display { display: none; }
 }
+
+.home-status { display: flex; align-items: center; gap: 6px; }
+.home-status .music-button { min-height: 44px; padding: 4px 10px; font-size: .78rem; white-space: nowrap; }
+.home-status .music-button[aria-pressed="false"] { opacity: .65; }

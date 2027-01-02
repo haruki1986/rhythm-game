@@ -1,4 +1,5 @@
 import { getItem } from '../game/items.js';
+import { PENDING_ART } from '../game/pending-art.js';
 import { rarityNames, rarityStars } from '../game/rarity.js';
 
 export function rarityMark(doc, tier, { starsOnly = false } = {}) {
@@ -31,6 +32,7 @@ export function starterItemArt(kind, hero) {
   return ['top', 'bottom', 'shoes'].includes(kind) ? picture(`starter-${hero}-${kind}`, 'item-art') : '';
 }
 
-export function stageColor(wearing) {
-  return getItem(wearing?.background)?.look.color ?? '';
+export function sceneImage(wearing) {
+  const item = getItem(wearing?.background);
+  return item && !PENDING_ART.has(item.id) ? `url("${new URL(`../assets/scenes/${item.id}.webp`, import.meta.url).href}")` : '';
 }

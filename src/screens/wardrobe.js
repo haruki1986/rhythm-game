@@ -1,6 +1,7 @@
 import { getItem, ITEMS } from '../game/items.js';
+import { PENDING_ART } from '../game/pending-art.js';
 import { showPortrait } from './home.js';
-import { itemArt, itemGroups, rarityMark, starterItemArt } from './item-art.js';
+import { itemArt, itemGroups, rarityMark, sceneImage, starterItemArt } from './item-art.js';
 
 export function wardrobeScreen({ root, player, onWear, initialKind = 'head' }) {
   root.innerHTML = `
@@ -9,7 +10,6 @@ export function wardrobeScreen({ root, player, onWear, initialKind = 'head' }) {
       <section class="wardrobe-preview">
         <div class="portrait-stage"><canvas aria-hidden="true"></canvas></div>
         <div class="library-panel wardrobe-wearing">
-          <p class="library-note">えに でるのは じゅんびちゅう</p>
           <ul aria-label="いま つけているもの"></ul>
         </div>
       </section>
@@ -22,9 +22,23 @@ export function wardrobeScreen({ root, player, onWear, initialKind = 'head' }) {
   const tabs = root.querySelector('.wardrobe-tabs');
   const list = root.querySelector('.wardrobe-items');
   const back = root.querySelector('[data-back]');
-  const dispose = showPortrait(stage.firstElementChild, player, 'full');
+  let dispose = showPortrait(stage.firstElementChild, player, 'full');
+  stage.style.backgroundImage = sceneImage(player.wearing);
   const wearing = root.querySelector('.wardrobe-wearing ul');
   let saving = false;
+
+  // 新しい絵ができるまで、前の絵を残す
+  async function showOutfit() {
+    stage.style.backgroundImage = sceneImage(player.wearing);
+    const before = stage.firstElementChild;
+    const canvas = before.cloneNode();
+    stage.append(canvas);
+    const old = dispose;
+    dispose = showPortrait(canvas, player, 'full');
+    await dispose.ready;
+    old();
+    before.remove();
+  }
 
   function showWearing() {
     wearing.replaceChildren();
@@ -56,6 +70,11 @@ export function wardrobeScreen({ root, player, onWear, initialKind = 'head' }) {
       const name = doc.createElement('span');
       name.textContent = !owned ? '？' : item?.name ?? fallback;
       button.append(name);
+      if (owned && PENDING_ART.has(id)) {
+        const note = doc.createElement('small');
+        note.textContent = 'きた えは じゅんびちゅう';
+        button.append(note);
+      }
       if (item || button.firstElementChild !== name) {
         const mark = rarityMark(doc, item?.rarity ?? 'normal', { starsOnly: !owned });
         mark.classList.add('wardrobe-rarity');
@@ -71,6 +90,7 @@ export function wardrobeScreen({ root, player, onWear, initialKind = 'head' }) {
           for (const choice of list.querySelectorAll('[aria-pressed]')) choice.setAttribute('aria-pressed', 'false');
           button.setAttribute('aria-pressed', String(player.wearing[kind] === id));
           showWearing();
+          await showOutfit();
         } finally {
           saving = back.disabled = false;
         }

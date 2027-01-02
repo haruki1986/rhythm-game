@@ -1,4 +1,6 @@
 // 主人公の立ち絵。絵が届くまでは何も描かず、WebGLが使えない端末でもゲームは止めない。
+import { drawable } from '../game/pending-art.js';
+import { dressHero, isDressed } from './dress.js';
 import { idlePose } from './moves.js';
 import { createPuppet, loadPuppet } from './puppet.js';
 
@@ -18,8 +20,25 @@ export function preloadHero(hero) {
   return loading.get(hero);
 }
 
+// 着けた物の絵が読めないときは、はじめの服の絵を出す
+let dressed;
+function loadArt(hero, worn) {
+  const wearing = drawable(worn);
+  const plain = preloadHero(hero);
+  if (!isDressed(wearing)) return plain;
+  const key = JSON.stringify([hero, wearing.head, wearing.top, wearing.bottom, wearing.shoes, wearing.accessory]);
+  if (dressed?.key !== key) {
+    const art = plain.then(base => dressHero(base, hero, wearing)).catch(() => {
+      if (dressed?.key === key) dressed = undefined;
+      return plain;
+    });
+    dressed = { key, art };
+  }
+  return dressed.art;
+}
+
 // framing: 'full' は全身、'bust' はひざ上
-export function createHero(canvas, { hero = 'hibiki', framing = 'full', mood = 0 } = {}) {
+export function createHero(canvas, { hero = 'hibiki', framing = 'full', mood = 0, wearing } = {}) {
   const window = canvas.ownerDocument.defaultView;
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   let puppet = null;
@@ -32,7 +51,7 @@ export function createHero(canvas, { hero = 'hibiki', framing = 'full', mood = 0
   let skip = false;
   let raf = 0;
 
-  preloadHero(hero).then(art => {
+  const ready = loadArt(hero, wearing).then(art => {
     if (disposed) return;
     puppet = createPuppet(canvas, art);
     puppet?.setScale(low ? 0.75 : 1);
@@ -55,6 +74,7 @@ export function createHero(canvas, { hero = 'hibiki', framing = 'full', mood = 0
   }
 
   return {
+    ready,
     render,
     // ホームなど、ほかに描き直しのない画面で使う
     start() { if (!raf) raf = window.requestAnimationFrame(loop); },

@@ -1,3 +1,4 @@
+import { createBgm } from './audio/bgm.js';
 import { createEngine } from './audio/engine.js';
 import { pull } from './game/gacha.js';
 import { getItem } from './game/items.js';
@@ -20,6 +21,7 @@ import { reasonText } from './screens/song-details.js';
 import { resolveStarter, songListScreen } from './screens/songs.js';
 import { SOUND_ERROR, titleScreen } from './screens/title.js';
 import { wardrobeScreen } from './screens/wardrobe.js';
+import { sceneImage } from './screens/item-art.js';
 import { loadSettings, saveSettings } from './settings.js';
 
 const root = document.querySelector('#app');
@@ -48,6 +50,15 @@ const settings = loadSettings(storage);
 const saves = createSaves(storage);
 const seenNotices = new Set();
 engine.setOffset(settings.offset);
+const bgm = createBgm(engine, { enabled: settings.music });
+
+function toggleMusic() {
+  settings.music = !settings.music;
+  saveSettings(storage, settings);
+  engine.unlock();
+  bgm.setEnabled(settings.music);
+  return settings.music;
+}
 
 function onSettings(next) {
   saveSettings(storage, next);
@@ -57,6 +68,12 @@ function onSettings(next) {
 function updateOrientation() {
   root.inert = orientation.matches;
   rotate.hidden = !orientation.matches;
+}
+
+function showScene(player) {
+  const image = sceneImage(player?.wearing);
+  if (image) root.style.setProperty('--scene', image);
+  else root.style.removeProperty('--scene');
 }
 
 function showLoading() {
@@ -141,10 +158,12 @@ async function chooseDifficulty(selection, playerId, { trial = false } = {}) {
   while (true) {
     const player = findPlayer(saves.load(), playerId);
     if (!player && !trial) return;
+    bgm.play();
     const { difficultyId, ready } = await selectScreen({
       root, song: selection, player, trial, settings, onSettings, unlock: engine.unlock, message,
     });
     if (!difficultyId) return;
+    bgm.stop();
     showLoading();
     if (!await ready) {
       message = SOUND_ERROR + '。消音スイッチと 音の大きさを たしかめてね。';
@@ -167,11 +186,15 @@ async function chooseDifficulty(selection, playerId, { trial = false } = {}) {
               return progress.player;
             });
           }
+          bgm.play();
           const action = await resultScreen({
             root, song, difficultyId, result, player: saved ?? outfit,
             reward: saved && progress.reward, unlocked: saved && progress.unlocked, coins: saved?.coins,
           });
-          if (action === 'retry') continue;
+          if (action === 'retry') {
+            bgm.stop();
+            continue;
+          }
           return action;
         }
         return;
@@ -180,6 +203,7 @@ async function chooseDifficulty(selection, playerId, { trial = false } = {}) {
       message = READ_ERROR;
     } finally {
       engine.stop();
+      bgm.play();
     }
   }
 }
@@ -210,7 +234,12 @@ async function manageSongs(store, playerId) {
 async function editStoredSong(store, id, chartTools) {
   const song = await store.get(id);
   if (!song) throw new Error('Song unavailable');
-  return editSongScreen({ root, engine, store, song, ...chartTools });
+  bgm.stop();
+  try {
+    return await editSongScreen({ root, engine, store, song, ...chartTools });
+  } finally {
+    bgm.play();
+  }
 }
 
 async function parentMenu(playerId) {
@@ -222,7 +251,9 @@ async function parentMenu(playerId) {
     if (action === 'back') return;
     try {
       if (action === 'calibrate') {
+        bgm.stop();
         await calibrateScreen({ root, engine, settings, onSettings });
+        bgm.play();
       } else if (action === 'trial') {
         await chooseDifficulty(practice, playerId, { trial: true });
       } else if (action === 'remove-player') {
@@ -284,7 +315,11 @@ async function choosePlayer() {
 }
 
 async function openWardrobe(playerId, item) {
-  const onWear = (kind, id) => updatePlayer(playerId, player => wear(player, kind, id));
+  const onWear = async (kind, id) => {
+    const player = await updatePlayer(playerId, latest => wear(latest, kind, id));
+    if (player) showScene(player);
+    return player;
+  };
   const player = item ? await onWear(item.kind, item.id) : findPlayer(saves.load(), playerId);
   if (player) await wardrobeScreen({ root, player, onWear, initialKind: item?.kind });
 }
@@ -297,12 +332,14 @@ async function openGacha(playerId) {
     const player = findPlayer(state, playerId);
     if (!player) return played;
     engine.unlock(); // The gacha may be the first screen that makes a sound.
+    bgm.play();
     const prize = await gachaScreen({
       root, player, songIds: songs.map(song => song.id),
       songTitles: new Map(songs.map(song => [song.id, song.title])),
       starterId: resolveStarter(songs, state.starterId), message,
       context: engine.context, unlock: engine.unlock,
       async onDraw() {
+        bgm.stop();
         const { songs: available, message: libraryError } = await readLibrary();
         if (libraryError && !message) return {};
         const songIds = available.map(song => song.id);
@@ -326,6 +363,7 @@ async function openGacha(playerId) {
     const action = await gachaPrizeScreen({
       root, ...prize, context: engine.context, loadPreview: previewLoader(prize.song),
     });
+    bgm.play();
     if (action === 'back') return played;
     if (action !== 'use') continue;
     if (prize.result.type === 'item') {
@@ -355,7 +393,9 @@ async function playMenu(playerId) {
 
 async function run() {
   while (true) {
+    showScene(null);
     await titleScreen({ root, engine });
+    bgm.play();
     const { players } = saves.load();
     let playerId;
     if (players.length === 1) {
@@ -370,10 +410,11 @@ async function run() {
         playerId = await choosePlayer();
         continue;
       }
+      showScene(player);
       const notice = saves.notice;
       const message = seenNotices.has(notice) ? '' : SAVE_NOTICES[notice];
       if (notice) seenNotices.add(notice);
-      const action = await homeScreen({ root, player, message });
+      const action = await homeScreen({ root, player, message, music: settings.music, toggleMusic });
       if (action === 'songs') await playMenu(player.id);
       if (action === 'gacha' && await openGacha(player.id)) await playMenu(player.id);
       if (action === 'wardrobe') await openWardrobe(player.id);
