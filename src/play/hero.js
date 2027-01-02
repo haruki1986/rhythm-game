@@ -1,4 +1,5 @@
 // 主人公の立ち絵。絵が届くまでは何も描かず、WebGLが使えない端末でもゲームは止めない。
+import { projectCamera } from './camera.js';
 import { dressHero, isDressed } from './dress.js';
 import { idlePose } from './moves.js';
 import { createPuppet, loadPuppet } from './puppet.js';
@@ -36,7 +37,7 @@ function loadArt(hero, wearing = {}) {
 }
 
 // framing: 'full' は全身、'bust' はひざ上
-export function createHero(canvas, { hero = 'hibiki', framing = 'full', mood = 0, wearing } = {}) {
+export function createHero(canvas, { hero = 'hibiki', framing = 'full', mood = 0, wearing, staged = false } = {}) {
   const window = canvas.ownerDocument.defaultView;
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   let puppet = null;
@@ -56,10 +57,11 @@ export function createHero(canvas, { hero = 'hibiki', framing = 'full', mood = 0
     // ぼうしなどの高さのぶん、上をあける
     area = { ...area, top: Math.min(area.top, art.data.layers.head.box[1] - 30) };
     puppet?.setScale(low ? 0.75 : 1);
-    render();
+    if (!staged) render();
   }).catch(() => { /* 絵が読めなくても、遊ぶことはできる */ });
 
-  function render(now = window.performance.now()) {
+  // view: 演奏中のカメラ { state, top }。描いたときは、背景の動かし方を返す
+  function render(now = window.performance.now(), view) {
     if (!puppet) return;
     if (low && (skip = !skip)) return;
     const goal = target === 0 && now < happyUntil ? 1 : target;
@@ -67,7 +69,17 @@ export function createHero(canvas, { hero = 'hibiki', framing = 'full', mood = 0
     shown += (goal - shown) * Math.min(1, step * 7);
     last = now;
     const time = still.matches ? 0.9 : now / 1000;
-    puppet.draw(idlePose(time, still.matches ? goal : shown), { area });
+    const pose = idlePose(time, still.matches ? goal : shown);
+    if (!view) {
+      puppet.draw(pose, { area });
+      return;
+    }
+    const size = { width: canvas.clientWidth, height: canvas.clientHeight, top: view.top };
+    if (!size.width || size.height <= size.top) return;
+    const { area: seen, lens, back } = projectCamera(view.state, size, area);
+    pose.yaw = pose.yaw * 0.6 + view.state.turn * 0.7;
+    puppet.draw(pose, { area: seen, lens });
+    return back;
   }
   function loop(now) {
     render(now);

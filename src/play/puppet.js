@@ -56,18 +56,28 @@ export async function loadPuppet(url) {
 
 const VERTEX = `#version 300 es
 in vec2 pos; in vec2 uv; in vec2 src; uniform vec4 view; out vec2 vUv; out vec2 vSrc;
-void main(){ vUv=uv; vSrc=src; gl_Position=vec4(pos*view.xy+view.zw,0.,1.); }`;
+uniform vec4 lens; uniform vec2 pivot;
+void main(){
+  vUv=uv; vSrc=src;
+  // pivot: 回転の中心の高さと、画面の横/縦。lens: 回転の cos・sin、左右と上下の遠近
+  vec2 q=pos*view.xy+view.zw-vec2(0.,pivot.x);
+  q.x*=pivot.y;
+  q=vec2(q.x*lens.x-q.y*lens.y,q.x*lens.y+q.y*lens.x);
+  float w=1.+dot(q,lens.zw);
+  gl_Position=vec4(q.x/pivot.y,q.y+pivot.x*w,0.,w);
+}`;
 const FRAGMENT = `#version 300 es
 precision highp float;
 in vec2 vUv; in vec2 vSrc; out vec4 color;
 uniform sampler2D art; uniform vec2 toBlink; uniform vec2 toSmile; uniform vec2 face;
-uniform vec4 eyes; uniform vec4 mouth; uniform vec4 light;
+uniform vec4 eyes; uniform vec4 mouth; uniform vec4 light; uniform float fade;
 float inside(vec4 b){ vec2 p=smoothstep(b.xy,b.xy+4.,vSrc)*(1.-smoothstep(b.zw-4.,b.zw,vSrc)); return p.x*p.y; }
 void main(){
   color=texture(art,vUv);
   if(face.x>0.) color=mix(color,texture(art,vUv+toBlink),face.x*inside(eyes));
   if(face.y>0.) color=mix(color,texture(art,vUv+toSmile),face.y*inside(mouth));
   color.rgb*=light.rgb;
+  color*=clamp(gl_FragCoord.y/max(fade,1.),0.,1.);
 }`;
 
 export function createPuppet(canvas, { data, image }) {
@@ -85,7 +95,7 @@ export function createPuppet(canvas, { data, image }) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   const at = name => gl.getUniformLocation(program, name);
-  const U = Object.fromEntries(['view', 'toBlink', 'toSmile', 'face', 'eyes', 'mouth', 'light'].map(n => [n, at(n)]));
+  const U = Object.fromEntries(['view', 'toBlink', 'toSmile', 'face', 'eyes', 'mouth', 'light', 'lens', 'pivot', 'fade'].map(n => [n, at(n)]));
   const texture = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, texture);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
@@ -262,7 +272,7 @@ export function createPuppet(canvas, { data, image }) {
     };
   }
 
-  function draw(pose, { area, light = [1, 1, 1] } = {}) {
+  function draw(pose, { area, light = [1, 1, 1], lens = {} } = {}) {
     const p = { ...REST, ...pose };
     const ratio = Math.min(globalThis.devicePixelRatio || 1, 3) * (draw.scale ?? 1);
     const w = Math.round(canvas.clientWidth * ratio);
@@ -280,6 +290,10 @@ export function createPuppet(canvas, { data, image }) {
     const sx = sy * h / w;
     gl.uniform4f(U.view, sx, -sy, -view.x * sx, 1 + view.top * sy);
     gl.uniform4f(U.light, light[0], light[1], light[2], 1);
+    const { roll = 0, key = 0, side = 0, middle = 0, fade = 0 } = lens;
+    gl.uniform4f(U.lens, Math.cos(roll), Math.sin(roll), side, key);
+    gl.uniform2f(U.pivot, middle, w / h);
+    gl.uniform1f(U.fade, fade * h);
     const bones = bonesFor(p);
     for (const name of parts) {
       const mesh = meshes[name];

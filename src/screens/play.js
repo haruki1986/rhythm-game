@@ -2,6 +2,8 @@ import { createTapSound } from '../audio/tap-sound.js';
 import { getDifficulty } from '../logic/difficulty.js';
 import { createQualityGovernor } from '../logic/quality.js';
 import { createSession } from '../logic/session.js';
+import { createCamera, projectPicture } from '../play/camera.js';
+import { isDressed } from '../play/dress.js';
 import { createHero } from '../play/hero.js';
 import { bindInput } from '../play/input.js';
 import { createLayout } from '../play/layout.js';
@@ -38,6 +40,18 @@ function autoActions(notes) {
   return actions.sort((a, b) => a.t - b.t);
 }
 
+// 絵が届かないうちは、主人公をそのまま映す
+function loadPictures(doc, hero) {
+  return [1, 2, 3].map(number => {
+    const image = doc.createElement('img');
+    const picture = { image, ready: false };
+    image.alt = '';
+    image.src = new URL(`../assets/live/${hero}-${number}.webp`, import.meta.url).href;
+    image.decode().then(() => { picture.ready = true; }, () => {});
+    return picture;
+  });
+}
+
 export async function playScreen({ root, engine, song, difficultyId, auto, player }) {
   const difficulty = getDifficulty(difficultyId);
   const chart = song.charts[difficultyId];
@@ -56,7 +70,9 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
 
   root.innerHTML = `
     <section class="play-screen" aria-label="えんそう">
+      <div class="stage-back" aria-hidden="true"></div>
       <div class="stage-hero" aria-hidden="true"><canvas></canvas></div>
+      <div class="stage-live" aria-hidden="true" hidden></div>
       <canvas class="stage-notes" aria-hidden="true"></canvas>
       <div class="stage-input" aria-hidden="true"></div>
       <header class="play-hud">
@@ -88,8 +104,19 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
   const notes = createNotesView(find('.stage-notes'));
   const inputSurface = find('.stage-input');
   const hero = createHero(find('.stage-hero canvas'), {
-    hero: player?.hero ?? 'hibiki', framing: 'full', wearing: player?.wearing,
+    hero: player?.hero ?? 'hibiki', framing: 'full', wearing: player?.wearing, staged: true,
   });
+  const back = find('.stage-back');
+  const hud = find('.play-hud');
+  const camera = createCamera({ bpm: chart.bpm, offset: chart.offset, still: reducedMotion.matches,
+    // 絵の服は、はじめの服のまま。着せ替え中は特別なときだけ映す。
+    live: isDressed(player?.wearing ?? {}) ? 'special' : 'often' });
+  const heroBox = find('.stage-hero');
+  const liveBox = find('.stage-live');
+  const pictures = reducedMotion.matches ? [] : loadPictures(doc, player?.hero ?? 'hibiki');
+  let liveSize;
+  let shownPicture;
+  let hudBottom = 0;
   const governor = createQualityGovernor();
   const title = find('.play-track p');
   const scoreText = find('.play-score');
@@ -128,6 +155,7 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
   let unbindInput;
   let raf = 0;
   let lastFrame;
+  let filmTime = -3;
   let gradeUntil = -Infinity;
   let countUntil;
   let phase = 'count';
@@ -148,10 +176,39 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
       safeBottom: safeBottom.getBoundingClientRect().height,
     });
     notes.resize(layout);
+    hudBottom = hud.offsetTop + hud.offsetHeight;
+    // 頭や上げた手が点数の表示に隠れないように、絵は少し下から始める
+    const liveTop = Math.round(hudBottom * 0.7);
+    liveBox.style.top = liveTop + 'px';
+    liveSize = { width: heroBox.clientWidth, height: heroBox.clientHeight - liveTop };
     if (phase === 'paused') {
       notes.draw(frame);
-      hero.render();
+      film();
     }
+  }
+
+  function showPicture(picture) {
+    if (picture === shownPicture) return;
+    shownPicture = picture;
+    liveBox.replaceChildren(...(picture ? [picture.image] : []));
+    liveBox.hidden = !picture;
+    heroBox.style.visibility = picture ? 'hidden' : '';
+  }
+
+  function film(clockFrame) {
+    const live = camera.liveAt(filmTime);
+    const picture = live && pictures[live.index];
+    if (picture?.ready && liveSize) {
+      const { width, x, y } = projectPicture(live, liveSize);
+      picture.image.style.transform = `translate(${x}px, ${y}px) scale(${width / 1536})`;
+      showPicture(picture);
+      return;
+    }
+    showPicture();
+    const view = hero.render(clockFrame, { state: camera.at(filmTime), top: hudBottom });
+    if (!view) return;
+    back.style.transformOrigin = `50% ${view.middle}px`;
+    back.style.transform = `translate(${view.x}px, ${view.y}px) rotate(${view.roll}rad) scale(${view.scale})`;
   }
 
   function stopInput() {
@@ -224,6 +281,7 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
             comboNumber.textContent = event.combo;
             comboPop = pop(comboText, comboPop);
             if (event.combo % 10 === 0) hero.happy();
+            if (event.combo % 50 === 0) camera.cutIn(now);
           }
         } else if (event.kind === 'gate') {
           marks[event.number - 1].classList.add(event.passed ? 'passed' : 'failed');
@@ -234,6 +292,7 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
             gate: event.number ?? null,
           };
           phase = 'ending';
+          camera.end(now, status === 'clear');
           pauseButton.disabled = true;
           stopInput();
           if (status === 'gameover') {
@@ -310,7 +369,8 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
       if (frame.effectNow >= gradeUntil) gradeText.hidden = true;
       notes.draw(frame);
       if (lastFrame !== undefined) hero.setQuality(governor.frame(clockFrame - lastFrame));
-      hero.render(clockFrame);
+      filmTime = frame.effectNow;
+      film(clockFrame);
       lastFrame = clockFrame;
       raf = window.requestAnimationFrame(draw);
     }

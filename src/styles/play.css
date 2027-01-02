@@ -22,24 +22,39 @@
 }
 .stage-notes { pointer-events: none; }
 .safe-bottom { position: absolute; bottom: 0; height: var(--play-bottom); visibility: hidden; }
+.stage-back {
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  transform: scale(1.2);
+  will-change: transform;
+  pointer-events: none;
+}
 .stage-hero {
   position: absolute;
-  inset: calc(62px + var(--play-top)) 0 calc(57% - 4.2dvh);
-  width: min(80%, 560px);
-  margin-inline: auto;
+  inset: 0 0 calc(57% - 4.2dvh);
   pointer-events: none;
 }
 .stage-hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.stage-hero::before {
-  content: '';
+
+.stage-live {
   position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: clamp(60px, 29%, 155px);
-  height: clamp(8px, 2.4dvh, 22px);
-  transform: translate(-50%, 35%);
-  border-radius: 50%;
-  background: radial-gradient(ellipse, #060719d9 15%, #0908219c 49%, transparent 73%);
+  inset: 0 0 calc(57% - 4.2dvh);
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 86%, transparent);
+  mask-image: linear-gradient(transparent, #000 9%, #000 86%, transparent);
+}
+.stage-live[hidden] { display: none; }
+.stage-live img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1536px;
+  max-width: none;
+  height: 1024px;
+  transform-origin: 0 0;
+  will-change: transform;
 }
 
 .play-hud {
