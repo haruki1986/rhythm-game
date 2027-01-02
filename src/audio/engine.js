@@ -71,7 +71,8 @@ export function createEngine() {
     return audio.decodeAudioData(await response.arrayBuffer());
   }
 
-  function schedule(buffer, position, leadIn) {
+  // Positions are in song time. The buffer starts `lead` seconds before song time 0.
+  function schedule(buffer, lead, position, leadIn) {
     const audio = getContext();
     const when = audio.currentTime + Math.max(0, leadIn);
     const source = audio.createBufferSource();
@@ -80,7 +81,7 @@ export function createEngine() {
     source.buffer = buffer;
     source.connect(gain);
     gain.connect(audio.destination);
-    track = { buffer, position, when, node, pausedAt: null };
+    track = { buffer, lead, position, when, node, pausedAt: null };
     const scheduled = track;
     source.onended = () => {
       source.disconnect();
@@ -88,7 +89,7 @@ export function createEngine() {
       fading.delete(node);
       scheduled.node = null;
     };
-    source.start(when, position);
+    source.start(when, position + lead);
   }
 
   function outputLatency() {
@@ -134,25 +135,26 @@ export function createEngine() {
     }
   }
 
-  function play(buffer, { leadIn = 0 } = {}) {
+  // Song time 0 comes after `leadIn`; the `lead` part of the buffer sounds during it.
+  function play(buffer, { leadIn = 0, lead = 0 } = {}) {
     stop();
     for (const node of fading) node.source.stop(context.currentTime);
     fading.clear();
-    schedule(buffer, 0, leadIn);
+    schedule(buffer, lead, -lead, leadIn - lead);
   }
 
   function pause() {
     if (!track || track.pausedAt !== null) return;
     const now = context.currentTime;
     track.pausedAt = positionAt(now);
-    track.position = Math.min(track.buffer.duration, track.position + Math.max(0, now - track.when));
+    track.position = Math.min(track.buffer.duration - track.lead, track.position + Math.max(0, now - track.when));
     const node = track.node;
     track.node = null;
     if (node) node.source.stop(now);
   }
 
   function resume({ leadIn = 0 } = {}) {
-    if (track && track.pausedAt !== null) schedule(track.buffer, track.position, leadIn);
+    if (track && track.pausedAt !== null) schedule(track.buffer, track.lead, track.position, leadIn);
   }
 
   function onInterrupted(fn) {

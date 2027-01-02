@@ -1,6 +1,8 @@
 const analysisRate = 22050;
 const markRadius = 1500;
 const searchRadius = 150;
+export const FADE_IN = 2;
+export const FADE_OUT = 4;
 
 function mono(buffer) {
   const channels = Array.from({ length: buffer.numberOfChannels }, (_, channel) =>
@@ -98,25 +100,44 @@ export function measureShift(mark, pcm, rate) {
   return (best - searchRadius + fraction) / 1000;
 }
 
+// Loudness follows the square, so the tail keeps fading instead of stopping suddenly.
+export function fadeEdges(buffer, fadeIn, fadeOut) {
+  const { length, sampleRate: rate } = buffer;
+  const head = Math.min(length, Math.round(fadeIn * rate));
+  const tail = Math.min(length, Math.round(fadeOut * rate));
+  for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+    const samples = buffer.getChannelData(channel);
+    for (let i = 0; i < head; i++) samples[i] *= (i / head) ** 2;
+    for (let i = length - tail; i < length; i++) {
+      samples[i] *= ((length - 1 - i) / Math.max(1, tail - 1)) ** 2;
+    }
+  }
+  return buffer;
+}
+
+// The buffer also holds the music just before and after the played part, so that
+// the fades happen outside the notes. `lead` is where song time 0 is in the buffer.
 export async function prepareSong({ context, song, blob }) {
   const decoded = await context.decodeAudioData(await blob.arrayBuffer());
   const rate = decoded.sampleRate;
   const { title, charts, options } = song;
-  const duration = charts.easy.duration;
   const shift = measureShift(song.mark, mono(decoded), rate);
   const start = Math.round((options.start + shift) * rate);
-  const frames = Math.round(duration * rate);
-  const buffer = context.createBuffer(decoded.numberOfChannels, frames, rate);
-  const fade = Math.min(frames, rate * 3);
-  const from = Math.max(0, start);
-  const to = Math.min(decoded.length, start + frames);
+  const frames = Math.round(charts.easy.duration * rate);
+  const before = Math.max(0, Math.min(start, Math.round(FADE_IN * rate)));
+  const after = Math.max(0, Math.min(decoded.length - start - frames, Math.round(FADE_OUT * rate)));
+  const first = start - before;
+  const buffer = context.createBuffer(decoded.numberOfChannels, before + frames + after, rate);
+  const from = Math.max(0, first);
+  const to = Math.min(decoded.length, first + buffer.length);
 
   for (let channel = 0; channel < decoded.numberOfChannels; channel++) {
-    const output = buffer.getChannelData(channel);
-    if (to > from) output.set(decoded.getChannelData(channel).subarray(from, to), from - start);
-    for (let i = frames - fade; i < frames; i++) {
-      output[i] *= (frames - 1 - i) / Math.max(1, fade - 1);
+    if (to > from) {
+      buffer.getChannelData(channel).set(decoded.getChannelData(channel).subarray(from, to), from - first);
     }
   }
-  return { title, charts, buffer };
+  // A song played from its very beginning has no earlier music: keep that fade short.
+  const lead = before / rate;
+  fadeEdges(buffer, Math.max(1, lead), FADE_OUT);
+  return { title, charts, buffer, lead };
 }

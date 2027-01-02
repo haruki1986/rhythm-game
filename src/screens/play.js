@@ -136,6 +136,8 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
   let result;
   let fadeStarted;
   let finishAt;
+  const lead = song.lead ?? 0;
+  const musicEnd = Math.max(chart.duration, song.buffer.duration - lead); // Includes the fade-out.
   let gradePop;
   let comboPop;
 
@@ -298,7 +300,7 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
         }
         if (phase === 'playing') consume(session.update(now), now);
       }
-      if (phase === 'ending' && (finishAt !== undefined ? context.currentTime >= finishAt : now >= chart.duration)) {
+      if (phase === 'ending' && (finishAt !== undefined ? context.currentTime >= finishAt : now >= musicEnd)) {
         complete(result);
         return;
       }
@@ -338,7 +340,7 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
     function begin(resuming) {
       countUntil = context.currentTime + 3;
       if (resuming) engine.resume({ leadIn: 3 });
-      else engine.play(song.buffer, { leadIn: 3 });
+      else engine.play(song.buffer, { leadIn: 3, lead });
       phase = 'count';
       shownCount = 0;
       gradeUntil = -Infinity;

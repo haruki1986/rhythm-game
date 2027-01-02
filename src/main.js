@@ -6,7 +6,7 @@ import { createPlayer, ownsSong, wear } from './game/player.js';
 import { applyResult } from './game/reward.js';
 import { MAX_PLAYERS, PRACTICE_ID } from './game/rules.js';
 import { createSaves } from './game/save.js';
-import { prepareSong } from './library/audio.js';
+import { FADE_IN, FADE_OUT, fadeEdges, prepareSong } from './library/audio.js';
 import { openStore } from './library/store.js';
 import { calibrateScreen } from './screens/calibrate.js';
 import { editSongScreen } from './screens/edit-song.js';
@@ -138,7 +138,7 @@ async function loadSong(selection) {
     const response = await fetch(practiceChart, { mode: 'same-origin', redirect: 'error' });
     if (!response.ok) throw new Error('Chart unavailable');
     const song = await response.json();
-    return { ...song, buffer: await engine.load(practiceAudio) };
+    return { ...song, buffer: fadeEdges(await engine.load(practiceAudio), FADE_IN, FADE_OUT) };
   }
   const store = await openStore();
   const song = await store.get(selection.id);
