@@ -1,205 +1,233 @@
-import { slideLaneAt } from '../logic/chart.js';
+﻿import { slideLaneAt } from '../logic/chart.js';
+import { COLORS, paintKey, paintNote, paintRing, paintSparks, paintTrack } from './note-art.js';
 
-const COLORS = ['#46f4ff', '#ffd16a', '#ff76d3', '#bbf878', '#bd9aff', '#ffa565'];
-const FLASH_SECONDS = 0.24;
-const ICON_BOX = 36;
+const FLASH_SECONDS = 0.32;
+const SPRITE_WIDTH = 66;
+const SPRITE_HEIGHT = 46;
+const BURST_SIZE = 112;
 
-function shape(ctx, lane) {
-  ctx.beginPath();
-  switch (lane) {
-    case 0:
-      ctx.arc(0, 0, 12, 0, Math.PI * 2);
-      break;
-    case 1:
-      for (let i = 0; i < 10; i++) {
-        const angle = i * Math.PI / 5 - Math.PI / 2;
-        const radius = i % 2 ? 7 : 15;
-        ctx.lineTo(Math.cos(angle) * radius, Math.sin(angle) * radius);
-      }
-      break;
-    case 2:
-      ctx.moveTo(0, 13);
-      ctx.bezierCurveTo(-31, -8, -5, -20, 0, -6);
-      ctx.bezierCurveTo(5, -20, 31, -8, 0, 13);
-      break;
-    case 3:
-      ctx.moveTo(0, -14);
-      ctx.lineTo(15, 0);
-      ctx.lineTo(0, 14);
-      ctx.lineTo(-15, 0);
-      break;
-    case 4:
-      ctx.moveTo(0, -14);
-      ctx.lineTo(15, 12);
-      ctx.lineTo(-15, 12);
-      break;
-    case 5:
-      ctx.rect(-11, -11, 22, 22);
-      break;
-  }
-  ctx.closePath();
-}
-
-function paintNote(ctx, lane, key) {
-  shape(ctx, lane);
-  ctx.lineJoin = 'round';
-  ctx.lineWidth = 5;
-  ctx.strokeStyle = '#0a0a23';
-  ctx.stroke();
-  ctx.fillStyle = key ? '#171331' : COLORS[lane];
-  ctx.fill();
-  ctx.lineWidth = 1.5;
-  ctx.strokeStyle = key ? COLORS[lane] : '#fff9ff';
-  ctx.stroke();
+function sprite(canvas, ratio, width, height, paint, lane) {
+  canvas.width = Math.ceil(width * ratio);
+  canvas.height = Math.ceil(height * ratio);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, canvas.width / 2, canvas.height / 2);
+  paint(ctx, lane);
 }
 
 export function createNotesView(canvas) {
   const ctx = canvas.getContext('2d');
-  const reducedMotion = canvas.ownerDocument.defaultView.matchMedia('(prefers-reduced-motion: reduce)');
+  const win = canvas.ownerDocument.defaultView;
+  const reducedMotion = win.matchMedia('(prefers-reduced-motion: reduce)');
   const makeCanvas = () => canvas.ownerDocument.createElement('canvas');
   const stage = makeCanvas();
-  const sprites = COLORS.map(() => makeCanvas());
-  const flashes = COLORS.map(() => makeCanvas());
+  const art = COLORS.map(() => ({
+    note: makeCanvas(), ring: makeCanvas(), sparks: makeCanvas(), key: makeCanvas(),
+  }));
+  const point = {};
+  // These buffers are reused for every visible ribbon, including both edges.
+  const ribbonX = [];
+  const ribbonY = [];
+  const ribbonWidth = [];
+  let sampleCount = 0;
   let layout;
   let width;
   let height;
-  let markerSize;
+  let size;
+  let keyY;
+  let keyHeight;
+  let firstUnfinished = 0;
 
   function resize(nextLayout) {
     layout = nextLayout;
-    const ratio = Math.min(2, globalThis.devicePixelRatio || 1);
+    const ratio = Math.min(2, win.devicePixelRatio || 1);
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     canvas.width = stage.width = Math.round(width * ratio);
     canvas.height = stage.height = Math.round(height * ratio);
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const art = stage.getContext('2d');
-    art.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const { left, laneWidth, judgeY, stageBottom } = layout;
-    const lanes = Math.round(Math.min(width, 560) / laneWidth);
-    const trackWidth = lanes * laneWidth;
-    markerSize = Math.min(60, laneWidth * 0.8);
-
-    const shade = art.createLinearGradient(0, 0, 0, stageBottom);
-    // Clear behind the dancer, dark near the judge line where timing is read.
-    shade.addColorStop(0, '#0b0d2748');
-    shade.addColorStop(0.55, '#0d0c2966');
-    shade.addColorStop(0.76, '#100c2ae0');
-    shade.addColorStop(1, '#110e30');
-    art.fillStyle = shade;
-    art.fillRect(left, 0, trackWidth, stageBottom);
+    ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+    const back = stage.getContext('2d');
+    back.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+    const { lanes, left, laneWidth, judgeY, stageBottom, topY } = layout;
+    size = Math.min(1.2, laneWidth * 0.78 / 52);
+    keyHeight = Math.min(101, (stageBottom - judgeY) * 0.66);
+    keyY = stageBottom - 17 - keyHeight;
+    paintTrack(back, layout);
 
     for (let lane = 0; lane < lanes; lane++) {
-      const color = COLORS[lane];
+      const laneArt = art[lane];
+      sprite(laneArt.note, ratio, SPRITE_WIDTH, SPRITE_HEIGHT, paintNote, lane);
+      sprite(laneArt.ring, ratio, SPRITE_WIDTH, SPRITE_HEIGHT, paintRing, lane);
+      sprite(laneArt.sparks, ratio, BURST_SIZE, BURST_SIZE, paintSparks, lane);
+
       const x = left + lane * laneWidth;
-      art.fillStyle = lane % 2 ? '#a486ff12' : '#090e2e24';
-      art.fillRect(x, 0, laneWidth, stageBottom);
-      art.fillStyle = '#b0a0f242';
-      art.fillRect(x, 0, 1, stageBottom);
-      art.fillStyle = color;
-      art.fillRect(x + 8, stageBottom - 4, laneWidth - 16, 2);
-      art.save();
-      art.translate(layout.laneX(lane), judgeY + (stageBottom - judgeY) * 0.46);
-      art.scale(markerSize / ICON_BOX, markerSize / ICON_BOX);
-      paintNote(art, lane, true);
-      art.restore();
+      back.save();
+      back.translate(x, keyY);
+      paintKey(back, lane, laneWidth, keyHeight, false);
+      back.restore();
 
-      const icon = sprites[lane];
-      const iconPixels = Math.ceil(markerSize * ratio);
-      const iconScale = iconPixels / ICON_BOX;
-      icon.width = icon.height = iconPixels;
-      const iconCtx = icon.getContext('2d');
-      iconCtx.setTransform(iconScale, 0, 0, iconScale, iconPixels / 2, iconPixels / 2);
-      paintNote(iconCtx, lane, false);
+      const { key } = laneArt;
+      key.width = Math.ceil(laneWidth * ratio);
+      key.height = Math.ceil(keyHeight * ratio);
+      const keyCtx = key.getContext('2d');
+      keyCtx.setTransform(key.width / laneWidth, 0, 0, key.height / keyHeight, 0, 0);
+      paintKey(keyCtx, lane, laneWidth, keyHeight, true);
 
-      const flash = flashes[lane];
-      flash.width = Math.ceil(laneWidth * ratio);
-      flash.height = Math.ceil(120 * ratio);
-      const glow = flash.getContext('2d');
-      glow.scale(ratio, ratio);
-      const beam = glow.createLinearGradient(0, 0, 0, 120);
-      beam.addColorStop(0, color + '00');
-      beam.addColorStop(0.64, color + '28');
-      beam.addColorStop(0.84, color + 'c8');
-      beam.addColorStop(1, color + '00');
-      glow.fillStyle = beam;
-      glow.fillRect(1, 0, laneWidth - 2, 120);
-      glow.fillStyle = '#fff8ff';
-      glow.fillRect(2, 100, laneWidth - 4, 3);
+      laneArt.body = ctx.createLinearGradient(0, topY, 0, judgeY);
+      laneArt.edge = ctx.createLinearGradient(0, topY, 0, judgeY);
+      laneArt.body.addColorStop(0, COLORS[lane] + '00');
+      laneArt.body.addColorStop(0.16, COLORS[lane] + '75');
+      laneArt.body.addColorStop(1, COLORS[lane] + 'be');
+      laneArt.edge.addColorStop(0, COLORS[lane] + '00');
+      laneArt.edge.addColorStop(0.2, COLORS[lane] + 'ef');
+      laneArt.edge.addColorStop(1, '#fff2ff');
     }
-    art.fillStyle = '#b0a0f242';
-    art.fillRect(left + trackWidth - 1, 0, 1, stageBottom);
-    const halo = art.createLinearGradient(0, judgeY - 12, 0, judgeY + 12);
-    halo.addColorStop(0, '#57dcff00');
-    halo.addColorStop(0.5, '#94ddff80');
-    halo.addColorStop(1, '#ca81ff00');
-    art.fillStyle = halo;
-    art.fillRect(left, judgeY - 12, trackWidth, 24);
-    art.fillStyle = '#f1efff';
-    art.fillRect(left, judgeY - 1, trackWidth, 2);
   }
 
-  function ribbon(note, holding, now, approach) {
-    const first = holding ? Math.max(note.t, Math.min(now, note.end)) : note.t;
-    const isSlide = note.type === 'slide';
-    const startLane = isSlide ? slideLaneAt(note, first) : note.lane;
+  function ribbonSegment(t0, t1, lane0, lane1, now, approach) {
+    // Sample on the same timed, linear chart segments used by the judge.
+    const steps = Math.max(1, Math.ceil((t1 - t0) * 40 / approach), Math.ceil(Math.abs(lane1 - lane0) * 8));
+    for (let step = sampleCount ? 1 : 0; step <= steps; step++) {
+      const fraction = step / steps;
+      layout.pointAt(lane0 + (lane1 - lane0) * fraction, t0 + (t1 - t0) * fraction, now, approach, point);
+      ribbonX[sampleCount] = point.x;
+      ribbonY[sampleCount] = point.y;
+      ribbonWidth[sampleCount] = 17 * size * point.scale;
+      sampleCount++;
+    }
+  }
+
+  function drawChevrons() {
+    let remaining = 14;
     ctx.beginPath();
-    ctx.moveTo(layout.laneX(startLane), layout.yAt(first, now, approach));
-    if (isSlide) {
-      for (const point of note.path) {
-        if (point.t > first) ctx.lineTo(layout.laneX(point.lane), layout.yAt(point.t, now, approach));
+    for (let i = 1; i < sampleCount; i++) {
+      const dx = ribbonX[i - 1] - ribbonX[i];
+      const dy = ribbonY[i - 1] - ribbonY[i];
+      const length = Math.hypot(dx, dy);
+      for (; remaining < length; remaining += 13 + 0.8 * ribbonWidth[i]) {
+        const progress = remaining / length;
+        const x = ribbonX[i - 1] - dx * progress;
+        const y = ribbonY[i - 1] - dy * progress;
+        if (y < layout.topY + 12) continue;
+        const arm = ribbonWidth[i] * 0.38;
+        const tipX = dx / length * arm;
+        const tipY = dy / length * arm;
+        ctx.moveTo(x + tipY - tipX * 0.4, y - tipX - tipY * 0.4);
+        ctx.lineTo(x + tipX, y + tipY);
+        ctx.lineTo(x - tipY - tipX * 0.4, y + tipX - tipY * 0.4);
       }
-    } else {
-      ctx.lineTo(layout.laneX(note.lane), layout.yAt(note.end, now, approach));
+      remaining -= length;
     }
-    ctx.strokeStyle = COLORS[note.lane] + '75';
-    ctx.lineWidth = markerSize * 0.48;
-    ctx.stroke();
-    ctx.strokeStyle = COLORS[note.lane] + 'b8';
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#fff3ffdd';
+    ctx.lineWidth = 1.5;
     ctx.stroke();
   }
 
-  function draw({ chart, view, now, approach, effects }) {
+  function ribbon(note, first, now, approach) {
+    const start = Math.max(first, now - approach * 0.2);
+    const end = Math.min(note.end, now + approach);
+    if (end <= start) return;
+    sampleCount = 0;
+    if (note.type === 'slide') {
+      let fromTime = start;
+      let fromLane = slideLaneAt(note, start);
+      for (const goal of note.path) {
+        if (goal.t <= start) continue;
+        if (goal.t >= end) break;
+        ribbonSegment(fromTime, goal.t, fromLane, goal.lane, now, approach);
+        fromTime = goal.t;
+        fromLane = goal.lane;
+      }
+      ribbonSegment(fromTime, end, fromLane, slideLaneAt(note, end), now, approach);
+    } else {
+      ribbonSegment(start, end, note.lane, note.lane, now, approach);
+    }
+
+    ctx.beginPath();
+    ctx.moveTo(ribbonX[0] - ribbonWidth[0], ribbonY[0]);
+    for (let i = 1; i < sampleCount; i++) ctx.lineTo(ribbonX[i] - ribbonWidth[i], ribbonY[i]);
+    for (let i = sampleCount - 1; i >= 0; i--) ctx.lineTo(ribbonX[i] + ribbonWidth[i], ribbonY[i]);
+    ctx.closePath();
+    ctx.fillStyle = art[note.lane].body;
+    ctx.fill();
+    ctx.strokeStyle = art[note.lane].body;
+    ctx.lineWidth = 5;
+    ctx.globalAlpha = 0.45;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = art[note.lane].edge;
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    if (note.type === 'slide') drawChevrons();
+  }
+
+  function stateAt(view, index) {
+    return view.notes ? view.notes[index].state : view.noteState(index);
+  }
+
+  function draw({ chart, view, now, effectNow, approach, effects, hitStrength, pressed }) {
     if (!layout) return;
+    const { left, laneWidth, judgeY, topY } = layout;
     ctx.clearRect(0, 0, width, height);
     ctx.drawImage(stage, 0, 0, width, height);
-    if (!reducedMotion.matches) {
-      for (let lane = 0; lane < chart.lanes; lane++) {
-        const age = now - effects[lane];
-        if (age < 0 || age >= FLASH_SECONDS) continue;
-        ctx.globalAlpha = 1 - age / FLASH_SECONDS;
-        ctx.drawImage(flashes[lane], layout.left + lane * layout.laneWidth,
-          layout.judgeY - 100, layout.laneWidth, 120);
-      }
-    }
-    ctx.globalAlpha = 1;
+
     ctx.save();
     ctx.beginPath();
-    ctx.rect(layout.left, 0, layout.laneWidth * chart.lanes, layout.judgeY + 28);
+    // Let the head pass the line while its judgment window is still open.
+    ctx.rect(left, topY, laneWidth * chart.lanes, judgeY - topY + 28);
     ctx.clip();
-    ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    for (let i = 0; i < chart.notes.length; i++) {
-      const note = chart.notes[i];
-      if (note.t > now + approach + 0.12) break;
+    ctx.lineCap = 'round';
+    while (firstUnfinished < chart.notes.length && stateAt(view, firstUnfinished) === 'done') firstUnfinished++;
+
+    let visibleEnd = firstUnfinished;
+    for (; visibleEnd < chart.notes.length; visibleEnd++) {
+      const note = chart.notes[visibleEnd];
+      if (note.t > now + approach) break;
       if (note.type === 'tap') continue;
-      const state = view.notes ? view.notes[i].state : view.noteState(i);
-      if (state !== 'done') ribbon(note, state === 'holding', now, approach);
+      const state = stateAt(view, visibleEnd);
+      if (state === 'done') continue;
+      const first = state === 'holding' ? Math.max(note.t, now) : note.t;
+      ribbon(note, first, now, approach);
     }
-    for (let i = 0; i < chart.notes.length; i++) {
+
+    for (let i = firstUnfinished; i < visibleEnd; i++) {
       const note = chart.notes[i];
-      if (note.t > now + approach + 0.12) break;
-      const state = view.notes ? view.notes[i].state : view.noteState(i);
+      const state = stateAt(view, i);
       if (state === 'done') continue;
       const t = state === 'holding' ? Math.max(note.t, Math.min(now, note.end)) : note.t;
       const lane = state === 'holding' && note.type === 'slide' ? slideLaneAt(note, t) : note.lane;
-      const y = layout.yAt(t, now, approach);
-      if (y < -markerSize / 2 || y > layout.judgeY + 28 + markerSize / 2) continue;
-      ctx.drawImage(sprites[note.lane], layout.laneX(lane) - markerSize / 2,
-        y - markerSize / 2, markerSize, markerSize);
+      layout.pointAt(lane, t, now, approach, point);
+      if (point.y > judgeY + 50) continue;
+      const w = SPRITE_WIDTH * size * point.scale;
+      const h = SPRITE_HEIGHT * size * point.scale;
+      ctx.globalAlpha = Math.min(1, Math.max(0, (point.y - topY) / 18));
+      ctx.drawImage(art[note.lane].note, point.x - w / 2, point.y - h / 2, w, h);
     }
     ctx.restore();
+
+    for (let lane = 0; lane < chart.lanes; lane++) {
+      const age = effectNow - effects[lane];
+      const hit = age >= 0 && age < FLASH_SECONDS;
+      const fade = hit ? 1 - age / FLASH_SECONDS : 0;
+      const strength = hit ? hitStrength[lane] : 0;
+      const x = layout.laneX(lane);
+      const laneArt = art[lane];
+      if (pressed[lane] || hit) {
+        ctx.globalAlpha = pressed[lane] ? 1 : Math.min(1, fade * (0.65 + strength));
+        ctx.drawImage(laneArt.key, x - laneWidth / 2, keyY, laneWidth, keyHeight);
+      }
+      if (!hit) continue;
+      const expansion = size * (0.83 + strength * 0.3 + (reducedMotion.matches ? 0 : age * 1.6));
+      const w = SPRITE_WIDTH * expansion;
+      const h = SPRITE_HEIGHT * expansion;
+      ctx.globalAlpha = fade * strength;
+      ctx.drawImage(laneArt.ring, x - w / 2, judgeY - h / 2, w, h);
+      if (!reducedMotion.matches) {
+        const burst = BURST_SIZE * expansion;
+        ctx.drawImage(laneArt.sparks, x - burst / 2, judgeY - burst / 2, burst, burst);
+      }
+    }
+    ctx.globalAlpha = 1;
   }
 
   return { resize, draw };

@@ -1,24 +1,26 @@
 export function bindInput(element, { layout, onPress, onMove, onRelease }) {
-  const active = new Set();
-  const position = event => layout.lanePosAt(event.clientX - element.getBoundingClientRect().left);
+  const active = new Map();
 
   function down(event) {
     const id = event.pointerId;
     if ((event.button ?? 0) !== 0 || active.has(id)) return;
-    active.add(id);
+    const { left, top } = element.getBoundingClientRect();
+    const y = event.clientY - top;
+    active.set(id, y);
     try {
       element.setPointerCapture?.(id);
     } catch {
       // A very short tap can already be over; it must still count.
     }
-    onPress(id, position(event), event);
+    onPress(id, layout.lanePosAt(event.clientX - left, y), event);
   }
 
   function move(event) {
     const id = event.pointerId;
     if (!active.has(id)) return;
     const latest = event.getCoalescedEvents?.().at(-1) ?? event;
-    onMove(id, position(latest), latest);
+    const { left } = element.getBoundingClientRect();
+    onMove(id, layout.lanePosAt(latest.clientX - left, active.get(id)), latest);
   }
 
   function release(event) {
@@ -37,7 +39,7 @@ export function bindInput(element, { layout, onPress, onMove, onRelease }) {
     element.removeEventListener('pointerup', release);
     element.removeEventListener('pointercancel', release);
     element.removeEventListener('lostpointercapture', release);
-    for (const id of active) {
+    for (const id of active.keys()) {
       if (element.hasPointerCapture?.(id)) element.releasePointerCapture(id);
     }
     active.clear();

@@ -1,5 +1,6 @@
 import { getDifficulty } from '../logic/difficulty.js';
 import { GACHA } from '../game/rules.js';
+import { showPortrait } from './home.js';
 
 const number = new Intl.NumberFormat('ja-JP').format;
 const rewardLabels = {
@@ -16,7 +17,7 @@ export function canRecordResult({ status, trial, auto, hostname }) {
     (!auto || hostname === 'localhost' || hostname === '127.0.0.1');
 }
 
-export function resultScreen({ root, song, difficultyId, result, reward, unlocked, coins }) {
+export function resultScreen({ root, song, difficultyId, result, reward, unlocked, coins, player }) {
   const cleared = result.status === 'clear';
   root.innerHTML = `
     <section class="page result-page scroll-page">
@@ -24,9 +25,18 @@ export function resultScreen({ root, song, difficultyId, result, reward, unlocke
         <p class="result-track song-title"></p>
         <h1>${cleared ? 'クリア！' : 'ゲームオーバー'}</h1>
       </header>
-      <div class="result-stars" ${cleared ? '' : 'hidden'}></div>
-      <p class="result-short" ${cleared ? 'hidden' : ''}></p>
-      <p class="result-score"><strong></strong> てん</p>
+      ${player ? '<div class="portrait-stage"><canvas aria-hidden="true"></canvas></div>' : ''}
+      <section class="library-panel result-summary">
+        <p class="result-score"><strong></strong> てん</p>
+        <div class="result-stars" role="img"></div>
+        <p class="result-short" ${cleared ? 'hidden' : ''}></p>
+        <strong class="coin-count" data-total hidden></strong>
+      </section>
+      <div class="result-actions">
+        <button type="button" class="primary-button" data-retry>もういちど</button>
+        <button type="button" data-select>ほかを えらぶ</button>
+        <button type="button" data-gacha hidden>ガチャを まわす</button>
+      </div>
       <dl class="result-stats">
         <div><dt>すごい</dt><dd></dd></div>
         <div><dt>いいね</dt><dd></dd></div>
@@ -35,25 +45,22 @@ export function resultScreen({ root, song, difficultyId, result, reward, unlocke
         <div class="result-combo"><dt>一ばん つづいた 数</dt><dd></dd></div>
       </dl>
       <section class="library-panel result-reward" aria-label="もらった コイン" hidden>
-        <strong data-total></strong>
         <dl data-rewards></dl>
         <p data-unlocked hidden></p>
       </section>
-      <div class="result-actions">
-        <button type="button" class="primary-button" data-retry>もういちど</button>
-        <button type="button" data-select>ほかを えらぶ</button>
-        <button type="button" data-gacha hidden>ガチャを まわす</button>
-      </div>
     </section>`;
   root.querySelector('.result-track').textContent = song.title + ' ／ ' + getDifficulty(difficultyId).name;
   root.querySelector('.result-score strong').textContent = number(result.score);
-  if (cleared) {
-    const stars = root.querySelector('.result-stars');
-    stars.setAttribute('aria-label', '星 ' + result.stars + ' つ');
-    const earned = root.ownerDocument.createElement('span');
-    earned.textContent = '★'.repeat(result.stars);
-    stars.append(earned, '☆'.repeat(3 - result.stars));
-  } else {
+  const stars = root.querySelector('.result-stars');
+  const earned = cleared ? result.stars : 0;
+  stars.setAttribute('aria-label', '星 ' + earned + ' つ');
+  for (let index = 0; index < 3; index++) {
+    const star = root.ownerDocument.createElement('span');
+    star.textContent = index < earned ? '★' : '☆';
+    star.classList.toggle('star-earned', index < earned);
+    stars.append(star);
+  }
+  if (!cleared) {
     root.querySelector('.result-short').textContent = 'あと ' + number(result.short) + ' てん';
   }
   const stats = root.querySelectorAll('.result-stats dd');
@@ -62,7 +69,9 @@ export function resultScreen({ root, song, difficultyId, result, reward, unlocke
 
   if (reward) {
     root.querySelector('.result-reward').hidden = false;
-    root.querySelector('[data-total]').textContent = 'ごうけい +' + number(reward.total) + ' コイン';
+    const total = root.querySelector('[data-total]');
+    total.textContent = 'ごうけい +' + number(reward.total) + ' コイン';
+    total.hidden = false;
     const list = root.querySelector('[data-rewards]');
     for (const [label, amount] of rewardRows(reward.parts)) {
       const term = root.ownerDocument.createElement('dt');
@@ -78,10 +87,14 @@ export function resultScreen({ root, song, difficultyId, result, reward, unlocke
     }
   }
 
+  const dispose = player && showPortrait(root.querySelector('canvas'), player, 'bust', cleared ? 1 : -1);
   return new Promise(resolve => {
     root.querySelector('[data-gacha]').hidden = !(coins >= GACHA.cost);
     for (const action of ['retry', 'select', 'gacha']) {
-      root.querySelector(`[data-${action}]`).addEventListener('click', () => resolve(action));
+      root.querySelector(`[data-${action}]`).addEventListener('click', () => {
+        dispose?.();
+        resolve(action);
+      }, { once: true });
     }
   });
 }

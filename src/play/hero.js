@@ -1,0 +1,77 @@
+// 主人公の立ち絵。絵が届くまでは何も描かず、WebGLが使えない端末でもゲームは止めない。
+import { idlePose } from './moves.js';
+import { createPuppet, loadPuppet } from './puppet.js';
+
+const loading = new Map();
+const AREAS = {
+  full: { x: 512, top: -20, bottom: 1540 },
+  bust: { x: 512, top: -40, bottom: 1010 },
+};
+
+export function preloadHero(hero) {
+  if (!loading.has(hero)) {
+    const url = new URL(`../assets/${hero}`, import.meta.url).href;
+    const load = loadPuppet(url);
+    load.catch(() => loading.delete(hero));
+    loading.set(hero, load);
+  }
+  return loading.get(hero);
+}
+
+// framing: 'full' は全身、'bust' はひざ上
+export function createHero(canvas, { hero = 'hibiki', framing = 'full', mood = 0 } = {}) {
+  const window = canvas.ownerDocument.defaultView;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let puppet = null;
+  let disposed = false;
+  let target = mood;
+  let shown = mood;
+  let happyUntil = -Infinity;
+  let last;
+  let low = false;
+  let skip = false;
+  let raf = 0;
+
+  preloadHero(hero).then(art => {
+    if (disposed) return;
+    puppet = createPuppet(canvas, art);
+    puppet?.setScale(low ? 0.75 : 1);
+    render();
+  }).catch(() => { /* 絵が読めなくても、遊ぶことはできる */ });
+
+  function render(now = window.performance.now()) {
+    if (!puppet) return;
+    if (low && (skip = !skip)) return;
+    const goal = target === 0 && now < happyUntil ? 1 : target;
+    const step = last === undefined ? 0 : Math.min(0.1, (now - last) / 1000);
+    shown += (goal - shown) * Math.min(1, step * 7);
+    last = now;
+    const time = still.matches ? 0.9 : now / 1000;
+    puppet.draw(idlePose(time, still.matches ? goal : shown), { area: AREAS[framing] });
+  }
+  function loop(now) {
+    render(now);
+    raf = window.requestAnimationFrame(loop);
+  }
+
+  return {
+    render,
+    // ホームなど、ほかに描き直しのない画面で使う
+    start() { if (!raf) raf = window.requestAnimationFrame(loop); },
+    setQuality(level) {
+      if (low === (level === 'low')) return;
+      low = level === 'low';
+      skip = false;
+      puppet?.setScale(low ? 0.75 : 1);
+    },
+    happy() { happyUntil = window.performance.now() + 1400; },
+    cheer() { target = 1; },
+    sad() { target = -1; },
+    dispose() {
+      disposed = true;
+      window.cancelAnimationFrame(raf);
+      puppet?.dispose();
+      puppet = null;
+    },
+  };
+}

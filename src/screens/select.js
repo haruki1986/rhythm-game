@@ -1,5 +1,6 @@
 import { isUnlocked } from '../game/reward.js';
 import { DIFFICULTIES } from '../logic/difficulty.js';
+import { songJacket } from './songs.js';
 
 export function difficultyCard(player, songId, difficultyId, trial = false) {
   const index = DIFFICULTIES.findIndex(difficulty => difficulty.id === difficultyId);
@@ -23,6 +24,7 @@ export function selectScreen({ root, song, player, trial = !player, settings, on
         <h1 class="song-title"></h1>
       </header>
       <p class="screen-message" role="status" hidden></p>
+      <div class="jacket-display" aria-hidden="true"><span class="song-jacket">${songJacket(song.id)}</span></div>
       <div class="difficulty-list" aria-label="むずかしさ"></div>
       <div class="select-options">
         <label class="volume-control">
@@ -58,12 +60,14 @@ export function selectScreen({ root, song, player, trial = !player, settings, on
       name.textContent = difficulty.name;
       const lanes = root.ownerDocument.createElement('span');
       lanes.className = 'lane-count';
+      lanes.textContent = difficulty.lanes + ' レーン';
       if (card.locked) {
         button.disabled = true;
-        lanes.classList.add('difficulty-lock');
-        lanes.setAttribute('aria-label', 'とじています');
-      } else {
-        lanes.textContent = difficulty.lanes + ' レーン';
+        const lock = root.ownerDocument.createElement('span');
+        lock.className = 'difficulty-lock';
+        lock.setAttribute('role', 'img');
+        lock.setAttribute('aria-label', 'とじています');
+        lanes.append(lock);
       }
       const notes = root.ownerDocument.createElement('small');
       notes.textContent = card.hint;

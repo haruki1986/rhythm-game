@@ -9,7 +9,7 @@ import { prepareSong } from './library/audio.js';
 import { openStore } from './library/store.js';
 import { calibrateScreen } from './screens/calibrate.js';
 import { editSongScreen } from './screens/edit-song.js';
-import { gachaPrizeScreen, gachaScreen } from './screens/gacha.js';
+import { gachaPrizeScreen, gachaScreen, showLocalGachaPreview } from './screens/gacha.js';
 import { homeScreen } from './screens/home.js';
 import { packExportScreen, parentGate, parentScreen, removePlayerScreen, starterScreen } from './screens/parent.js';
 import { playScreen } from './screens/play.js';
@@ -128,6 +128,14 @@ async function loadSong(selection) {
   return prepareSong({ context: engine.context, song, blob });
 }
 
+function previewLoader(song) {
+  if (!song) return undefined;
+  return async () => {
+    const { buffer } = await loadSong(song);
+    return { buffer, at: buffer.duration * .35 };
+  };
+}
+
 async function chooseDifficulty(selection, playerId, { trial = false } = {}) {
   let message = '';
   while (true) {
@@ -160,7 +168,7 @@ async function chooseDifficulty(selection, playerId, { trial = false } = {}) {
             });
           }
           const action = await resultScreen({
-            root, song, difficultyId, result,
+            root, song, difficultyId, result, player: saved ?? outfit,
             reward: saved && progress.reward, unlocked: saved && progress.unlocked, coins: saved?.coins,
           });
           if (action === 'retry') continue;
@@ -288,9 +296,12 @@ async function openGacha(playerId) {
     const state = saves.load();
     const player = findPlayer(state, playerId);
     if (!player) return played;
+    engine.unlock(); // The gacha may be the first screen that makes a sound.
     const prize = await gachaScreen({
       root, player, songIds: songs.map(song => song.id),
+      songTitles: new Map(songs.map(song => [song.id, song.title])),
       starterId: resolveStarter(songs, state.starterId), message,
+      context: engine.context, unlock: engine.unlock,
       async onDraw() {
         const { songs: available, message: libraryError } = await readLibrary();
         if (libraryError && !message) return {};
@@ -312,7 +323,9 @@ async function openGacha(playerId) {
     });
     if (!prize) return played;
     if (!prize.result) continue;
-    const action = await gachaPrizeScreen({ root, ...prize });
+    const action = await gachaPrizeScreen({
+      root, ...prize, context: engine.context, loadPreview: previewLoader(prize.song),
+    });
     if (action === 'back') return played;
     if (action !== 'use') continue;
     if (prize.result.type === 'item') {
@@ -370,4 +383,8 @@ async function run() {
   }
 }
 
+await showLocalGachaPreview({
+  root, practice, context: engine.context, loadPreview: previewLoader(practice),
+  player: createPlayer({ id: 'gacha-preview', name: 'そら', hero: 'hibiki' }),
+});
 run();

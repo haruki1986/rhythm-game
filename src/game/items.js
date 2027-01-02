@@ -73,9 +73,18 @@ const catalog = {
   ],
 };
 
+const superItems = new Set([
+  'silver-crown', 'stage-coat', 'future-pants', 'glow-sneakers', 'light-wings', 'space-station',
+]);
+const rareItems = new Set([
+  'cat-headphones', 'fox-mask', 'haori', 'future-jacket', 'hakama-pants', 'pleated-skirt',
+  'geta', 'platform-sneakers', 'glow-wristband', 'chain-necklace', 'cherry-river', 'live-stage',
+]);
+
 export const ITEMS = Object.entries(catalog).flatMap(([kind, entries]) =>
   entries.map(([slug, name, shape, color, mark]) => {
-    const item = { id: `${kind}-${slug}`, kind, name, look: { shape, color } };
+    const rarity = superItems.has(slug) ? 'super' : rareItems.has(slug) ? 'rare' : 'normal';
+    const item = { id: `${kind}-${slug}`, kind, name, rarity, look: { shape, color } };
     if (kind === 'shoes') item.sound = mark;
     if (kind === 'top') item.dance = mark;
     return item;

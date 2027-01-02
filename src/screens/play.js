@@ -2,13 +2,15 @@ import { createTapSound } from '../audio/tap-sound.js';
 import { getDifficulty } from '../logic/difficulty.js';
 import { createQualityGovernor } from '../logic/quality.js';
 import { createSession } from '../logic/session.js';
-import { createDancer } from '../play/dancer.js';
+import { createHero } from '../play/hero.js';
 import { bindInput } from '../play/input.js';
 import { createLayout } from '../play/layout.js';
 import { createNotesView } from '../play/notes-view.js';
 import { stageColor } from './item-art.js';
 
 const GRADES = { great: 'すごい', good: 'いいね', ok: 'おしい', miss: 'みのがし' };
+const HIT_STRENGTH = { great: 1, good: 0.69, ok: 0.46 };
+const TEXT_POP = [{ transform: 'scale(1.22)' }, { transform: 'scale(1)' }];
 const SOUND_HELP = 'おとが だせません。もういちど タップしてね。音の大きさと、消音スイッチを たしかめてね。';
 const tapSounds = new WeakMap();
 const formatScore = new Intl.NumberFormat('ja-JP').format;
@@ -55,17 +57,20 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
 
   root.innerHTML = `
     <section class="play-screen" aria-label="えんそう">
-      <div class="stage-lights" aria-hidden="true"></div>
-      <canvas class="stage-dancer" aria-hidden="true"></canvas>
+      <div class="stage-tint" aria-hidden="true"></div>
+      <div class="stage-hero" aria-hidden="true"><canvas></canvas></div>
       <canvas class="stage-notes" aria-hidden="true"></canvas>
       <div class="stage-input" aria-hidden="true"></div>
       <header class="play-hud">
         <div class="play-track"><p></p><strong class="play-score">0</strong><span> てん</span></div>
-        <button type="button" class="pause-button">とめる</button>
-        <div class="score-meter" aria-label="てんすうの ゲージ"><div class="score-fill"></div></div>
+        <div class="score-meter" aria-label="てんすうの ゲージ">
+          <div class="score-track"><div class="score-fill"></div></div>
+        </div>
+        <button type="button" class="pause-button" aria-label="とめる"><span aria-hidden="true"></span></button>
       </header>
       <div class="play-feedback" aria-hidden="true">
-        <strong class="play-grade"></strong><strong class="play-combo" hidden></strong>
+        <strong class="play-combo" hidden><span></span><small>コンボ</small></strong>
+        <strong class="play-grade" hidden></strong>
       </div>
       <div class="play-count" aria-hidden="true" hidden></div>
       <div class="play-overlay" hidden>
@@ -84,8 +89,8 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
   const find = selector => stage.querySelector(selector);
   const notes = createNotesView(find('.stage-notes'));
   const inputSurface = find('.stage-input');
-  const dancer = createDancer(find('.stage-dancer'), player);
-  find('.stage-lights').style.setProperty('--stage-color', stageColor(player?.wearing));
+  const hero = createHero(find('.stage-hero canvas'), { hero: player?.hero ?? 'hibiki', framing: 'full' });
+  stage.style.setProperty('--stage-color', stageColor(player?.wearing));
   const governor = createQualityGovernor();
   const title = find('.play-track p');
   const scoreText = find('.play-score');
@@ -94,6 +99,7 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
   const pauseButton = find('.pause-button');
   const gradeText = find('.play-grade');
   const comboText = find('.play-combo');
+  const comboNumber = find('.play-combo span');
   const countdown = find('.play-count');
   const overlay = find('.play-overlay');
   const resumeButton = find('[data-action="resume"]');
@@ -112,7 +118,13 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
 
   const actions = auto ? autoActions(chart.notes) : [];
   const flashes = new Float64Array(chart.lanes).fill(-Infinity);
-  const frame = { chart, view: session, now: 0, approach: difficulty.approach, effects: flashes };
+  const hitStrength = new Float32Array(chart.lanes);
+  const pressed = new Uint8Array(chart.lanes);
+  const pointerLanes = new Map();
+  const frame = {
+    chart, view: session, now: 0, effectNow: 0, approach: difficulty.approach,
+    effects: flashes, hitStrength, pressed,
+  };
   let layout;
   let unbindInput;
   let raf = 0;
@@ -123,19 +135,46 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
   let actionIndex = 0;
   let shownCount = 0;
   let result;
+  let fadeStarted;
   let finishAt;
+  let gradePop;
+  let comboPop;
 
   function resize() {
-    if (!stage.clientWidth || !stage.clientHeight) return;
+    if (!inputSurface.clientWidth || !inputSurface.clientHeight) return;
     layout = createLayout({
-      width: stage.clientWidth, height: stage.clientHeight, lanes: chart.lanes,
+      width: inputSurface.clientWidth, height: inputSurface.clientHeight, lanes: chart.lanes,
       safeBottom: safeBottom.getBoundingClientRect().height,
     });
     notes.resize(layout);
     if (phase === 'paused') {
       notes.draw(frame);
-      dancer.render();
+      hero.render();
     }
+  }
+
+  function stopInput() {
+    unbindInput?.();
+    unbindInput = undefined;
+    pointerLanes.clear();
+    pressed.fill(0);
+  }
+
+  function showPress(id, pos) {
+    const previous = pointerLanes.get(id);
+    const lane = pos === undefined ? undefined : Math.floor(pos);
+    if (lane === previous) return;
+    if (previous !== undefined) pressed[previous]--;
+    if (lane === undefined) pointerLanes.delete(id);
+    else {
+      pressed[lane]++;
+      pointerLanes.set(id, lane);
+    }
+  }
+
+  function pop(element, previous) {
+    previous?.cancel();
+    if (!reducedMotion.matches) return element.animate(TEXT_POP, { duration: 170, easing: 'ease-out' });
   }
 
   return new Promise((resolve, reject) => {
@@ -149,9 +188,9 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
       doc.removeEventListener('visibilitychange', onVisibility);
       landscape.removeEventListener('change', onOrientation);
       offInterrupted();
-      unbindInput?.();
+      stopInput();
       engine.stop();
-      dancer.dispose();
+      hero.dispose();
       stage.remove();
     }
 
@@ -167,18 +206,24 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
           const newHit = event.kind === 'start' || note.type === 'tap';
           if (newHit && event.grade !== 'miss') {
             flashes[event.lane] = now;
+            hitStrength[event.lane] = HIT_STRENGTH[event.grade];
             tapSound.hit(event.grade);
           }
           gradeText.textContent = GRADES[event.grade];
           gradeText.dataset.grade = event.grade;
           gradeText.hidden = false;
+          gradePop = pop(gradeText, gradePop);
           gradeUntil = now + 0.6;
         }
         if (event.kind === 'judge') {
           scoreText.textContent = formatScore(event.score);
           fill.style.transform = `scaleX(${event.score / 100000})`;
           comboText.hidden = event.combo < 10;
-          if (!comboText.hidden) comboText.textContent = event.combo + ' コンボ';
+          if (!comboText.hidden) {
+            comboNumber.textContent = event.combo;
+            comboPop = pop(comboText, comboPop);
+            if (event.combo % 10 === 0) hero.happy();
+          }
         } else if (event.kind === 'gate') {
           marks[event.number - 1].classList.add(event.passed ? 'passed' : 'failed');
         } else if (event.kind === 'clear' || event.kind === 'gameover') {
@@ -189,14 +234,14 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
           };
           phase = 'ending';
           pauseButton.disabled = true;
-          unbindInput?.();
-          unbindInput = undefined;
+          stopInput();
           if (status === 'gameover') {
-            dancer.sad();
+            hero.sad();
             engine.stop({ fade: 0.6 });
-            finishAt = context.currentTime + 0.6;
+            fadeStarted = context.currentTime;
+            finishAt = fadeStarted + 0.6;
           } else {
-            dancer.cheer();
+            hero.cheer();
           }
           frame.now = now;
         }
@@ -211,17 +256,20 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
     function startInput() {
       if (auto) return;
       unbindInput = bindInput(inputSurface, {
-        layout: { lanePosAt: x => layout.lanePosAt(x) },
+        layout: { lanePosAt: (x, y) => layout.lanePosAt(x, y) },
         onPress(id, pos, event) {
           const t = engine.eventTime(event);
+          showPress(id, pos);
           if (hitReady(t)) consume(session.press(id, pos, t), engine.time());
         },
         onMove(id, pos, event) {
           const t = engine.eventTime(event);
+          showPress(id, pos);
           if (hitReady(t)) session.move(id, pos, t);
         },
         onRelease(id, event) {
           const t = engine.eventTime(event);
+          showPress(id);
           if (hitReady(t)) consume(session.release(id, t), engine.time());
         },
       });
@@ -251,21 +299,17 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
         }
         if (phase === 'playing') consume(session.update(now), now);
       }
-      if (phase === 'ending') {
-        if (finishAt !== undefined ? context.currentTime >= finishAt : now >= chart.duration) {
-          complete(result);
-          return;
-        }
-      } else {
-        frame.now = now;
+      if (phase === 'ending' && (finishAt !== undefined ? context.currentTime >= finishAt : now >= chart.duration)) {
+        complete(result);
+        return;
       }
-      if (now >= gradeUntil) gradeText.hidden = true;
+      if (fadeStarted === undefined) frame.now = now;
+      // The song clock stops when the track is detached for its fade-out.
+      frame.effectNow = fadeStarted === undefined ? now : frame.now + (context.currentTime - fadeStarted);
+      if (frame.effectNow >= gradeUntil) gradeText.hidden = true;
       notes.draw(frame);
-      if (lastFrame !== undefined) dancer.setQuality(governor.frame(clockFrame - lastFrame));
-      if (!reducedMotion.matches && phase !== 'ending') {
-        dancer.setBeat(Math.max(0, (now - chart.offset) * chart.bpm / 60));
-      }
-      dancer.render();
+      if (lastFrame !== undefined) hero.setQuality(governor.frame(clockFrame - lastFrame));
+      hero.render(clockFrame);
       lastFrame = clockFrame;
       raf = window.requestAnimationFrame(draw);
     }
@@ -279,8 +323,7 @@ export async function playScreen({ root, engine, song, difficultyId, auto, playe
       engine.pause();
       const pauseTime = engine.time();
       session.suspend(pauseTime);
-      unbindInput?.();
-      unbindInput = undefined;
+      stopInput();
       window.cancelAnimationFrame(raf);
       phase = 'paused';
       frame.now = pauseTime;

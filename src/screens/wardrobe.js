@@ -1,12 +1,18 @@
-import { ITEMS } from '../game/items.js';
+import { getItem, ITEMS } from '../game/items.js';
 import { showPortrait } from './home.js';
-import { itemArt, itemGroups } from './item-art.js';
+import { itemArt, itemGroups, rarityMark, starterItemArt } from './item-art.js';
 
 export function wardrobeScreen({ root, player, onWear, initialKind = 'head' }) {
   root.innerHTML = `
     <section class="page scroll-page collect-page wardrobe-page">
       <header class="page-heading"><h1>きせかえ</h1></header>
-      <div class="portrait-stage"><canvas aria-hidden="true"></canvas></div>
+      <section class="wardrobe-preview">
+        <div class="portrait-stage"><canvas aria-hidden="true"></canvas></div>
+        <div class="library-panel wardrobe-wearing">
+          <p class="library-note">えに でるのは じゅんびちゅう</p>
+          <ul aria-label="いま つけているもの"></ul>
+        </div>
+      </section>
       <div class="wardrobe-tabs" role="group" aria-label="きせかえの しゅるい"></div>
       <div class="wardrobe-items"></div>
       <footer class="library-footer"><button type="button" data-back>もどる</button></footer>
@@ -16,8 +22,25 @@ export function wardrobeScreen({ root, player, onWear, initialKind = 'head' }) {
   const tabs = root.querySelector('.wardrobe-tabs');
   const list = root.querySelector('.wardrobe-items');
   const back = root.querySelector('[data-back]');
-  let dispose = showPortrait(stage.firstElementChild, player);
+  const dispose = showPortrait(stage.firstElementChild, player, 'full');
+  const wearing = root.querySelector('.wardrobe-wearing ul');
   let saving = false;
+
+  function showWearing() {
+    wearing.replaceChildren();
+    for (const [kind, label, fallback] of itemGroups) {
+      const item = getItem(player.wearing[kind]);
+      const tile = doc.createElement('li');
+      tile.innerHTML = item ? itemArt(item) : starterItemArt(kind, player.hero);
+      const name = doc.createElement('span');
+      name.textContent = item?.name ?? fallback;
+      tile.append(name);
+      const mark = item || tile.firstElementChild !== name ? rarityMark(doc, item?.rarity ?? 'normal') : null;
+      if (mark) tile.append(mark);
+      tile.setAttribute('aria-label', [label, name.textContent, mark?.textContent].filter(Boolean).join(' ／ '));
+      wearing.append(tile);
+    }
+  }
 
   function showGroup(kind, fallback) {
     for (const tab of tabs.children) tab.setAttribute('aria-pressed', String(tab.dataset.kind === kind));
@@ -29,10 +52,15 @@ export function wardrobeScreen({ root, player, onWear, initialKind = 'head' }) {
       button.type = 'button';
       button.disabled = !owned;
       if (owned) button.setAttribute('aria-pressed', String(player.wearing[kind] === id));
-      if (item) button.innerHTML = itemArt(item, !owned);
+      button.innerHTML = item ? itemArt(item, !owned) : starterItemArt(kind, player.hero);
       const name = doc.createElement('span');
       name.textContent = !owned ? '？' : item?.name ?? fallback;
       button.append(name);
+      if (item || button.firstElementChild !== name) {
+        const mark = rarityMark(doc, item?.rarity ?? 'normal', { starsOnly: !owned });
+        mark.classList.add('wardrobe-rarity');
+        button.append(mark);
+      }
       button.addEventListener('click', async () => {
         if (saving || player.wearing[kind] === id) return;
         saving = back.disabled = true;
@@ -42,11 +70,7 @@ export function wardrobeScreen({ root, player, onWear, initialKind = 'head' }) {
           player = next;
           for (const choice of list.querySelectorAll('[aria-pressed]')) choice.setAttribute('aria-pressed', 'false');
           button.setAttribute('aria-pressed', String(player.wearing[kind] === id));
-          dispose();
-          const canvas = doc.createElement('canvas');
-          canvas.setAttribute('aria-hidden', 'true');
-          stage.replaceChildren(canvas);
-          dispose = showPortrait(canvas, player);
+          showWearing();
         } finally {
           saving = back.disabled = false;
         }
@@ -68,6 +92,7 @@ export function wardrobeScreen({ root, player, onWear, initialKind = 'head' }) {
     tabs.append(tab);
   }
   const initialGroup = itemGroups.find(([kind]) => kind === initialKind);
+  showWearing();
   showGroup(initialGroup[0], initialGroup[2]);
   return new Promise(resolve => {
     back.addEventListener('click', () => {
