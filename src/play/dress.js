@@ -5,6 +5,9 @@ const SLOTS = ['head', 'top', 'bottom', 'shoes', 'accessory'];
 const TALL = new Set(['starter-shoes', 'shoes-high-tops', 'shoes-ankle-boots', 'shoes-lace-up-boots', 'shoes-glow-sneakers']);
 const WIDE = new Set(['bottom-long-skirt', 'bottom-hakama-pants']);
 const SHORT_SLEEVES = new Set(['top-oversize-tee', 'top-haori']);
+// 足が見える下の服
+const SHORT = new Set(['bottom-shorts', 'bottom-pleated-skirt', 'bottom-denim-skirt']);
+const ON_HANDS = new Set(['accessory-fingerless-gloves']);
 const ON_FACE = new Set(['accessory-sunglasses', 'accessory-round-glasses']);
 const BEHIND = new Set(['accessory-light-wings']);
 
@@ -19,11 +22,12 @@ export function layersFor(wearing = {}) {
   const bottom = wearing.bottom ?? 'starter-bottom';
   const shoes = wearing.shoes ?? 'starter-shoes';
   const legs = TALL.has(shoes) && !WIDE.has(bottom) ? [bottom, shoes] : [shoes, bottom];
-  const body = ['inner', ...legs, SHORT_SLEEVES.has(top) ? 'arms' : 'hands', top, `${top}-neck`];
+  const body = ['inner', ...legs, SHORT_SLEEVES.has(top) ? 'arms' : 'hands', ...(ON_HANDS.has(accessory) ? [accessory] : []), top, `${top}-neck`];
+  if (SHORT.has(bottom)) body.unshift('legs');
   const face = [];
   if (BEHIND.has(accessory)) body.unshift(accessory);
   else if (ON_FACE.has(accessory)) face.push(accessory);
-  else if (accessory) body.push(accessory);
+  else if (accessory && !ON_HANDS.has(accessory)) body.push(accessory);
   if (head) face.push(head);
   return { body, face };
 }
@@ -81,6 +85,25 @@ export async function dressHero(art, hero, wearing, doc = document) {
     ctx.drawImage(image, 0, 0, x1 - x0, y1 - y0);
     ctx.restore();
   }
+  // 帽子の中に入る髪を消す。帽子の外では、消す線をななめ下へのばす
+  function hideHair([left, right, y], from, at, [w, h]) {
+    const dx = at[0] - from[0];
+    const dy = at[1] - from[1];
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(at[0], at[1], w, h);
+    ctx.clip();
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.moveTo(left + dx - 400, y + dy - 400);
+    ctx.lineTo(left + dx - 400, y + dy + 400);
+    ctx.lineTo(left + dx, y + dy);
+    ctx.lineTo(right + dx, y + dy);
+    ctx.lineTo(right + dx + 400, y + dy + 400);
+    ctx.lineTo(right + dx + 400, y + dy - 400);
+    ctx.fill();
+    ctx.restore();
+  }
   const info = { body: { box: bodyBox, at: [2, 2] } };
   for (const piece of body) put(piece, bodyBox, [2, 2]);
   ['head', 'blink', 'smile'].forEach((name, i) => {
@@ -89,6 +112,7 @@ export async function dressHero(art, hero, wearing, doc = document) {
     const w = box[2] - box[0];
     const h = box[3] - box[1];
     ctx.drawImage(art.image, u, v, w, h, box[0] - headBox[0] + at[0], box[1] - headBox[1] + at[1], w, h);
+    for (const { tuck } of face) if (tuck) hideHair(tuck, headBox, at, [hw, hh]);
     for (const piece of face) put(piece, headBox, at);
     info[name] = { box: headBox, at };
   });

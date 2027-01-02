@@ -1,5 +1,4 @@
 import { getItem, ITEMS } from '../game/items.js';
-import { PENDING_ART } from '../game/pending-art.js';
 import { showPortrait } from './home.js';
 import { itemArt, itemGroups, rarityMark, sceneImage, starterItemArt } from './item-art.js';
 
@@ -70,11 +69,6 @@ export function wardrobeScreen({ root, player, onWear, initialKind = 'head' }) {
       const name = doc.createElement('span');
       name.textContent = !owned ? '？' : item?.name ?? fallback;
       button.append(name);
-      if (owned && PENDING_ART.has(id)) {
-        const note = doc.createElement('small');
-        note.textContent = 'きた えは じゅんびちゅう';
-        button.append(note);
-      }
       if (item || button.firstElementChild !== name) {
         const mark = rarityMark(doc, item?.rarity ?? 'normal', { starsOnly: !owned });
         mark.classList.add('wardrobe-rarity');
